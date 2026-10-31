@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js')</script>
 <title>SISU Training Academy · Youth strength and conditioning, Hawthorn East</title>
 <meta name="description" content="Small-group strength and conditioning for athletes aged 10 to 18 in Hawthorn East. Every athlete is tested at the start and end of every program.">
 <link rel="canonical" href="https://sisutrainingacademy.com/">
@@ -23,36 +24,36 @@
 <style>
 /* homepage only */
 .hero { border-top: 0; padding-top: clamp(56px, 9vw, 120px); }
-.hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: end; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 90px); align-items: end; }
 .hero h1 { margin: 20px 0 28px; font-size: clamp(38px, 4.8vw, 64px); text-wrap: balance; }
 .hero .sub { font-size: var(--fs-lead); }
 .hero .cta { margin-top: 40px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
-.hero .foot { margin-top: 16px; font-family: var(--small); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.hero .foot { margin-top: 16px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
 
 .band { border-top: 0; padding: 0; }
 .band img { height: clamp(320px, 52vw, 640px); object-position: 50% 35%; }
 
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--rule); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
 .steps li { list-style: none; padding: 26px 24px 0 0; }
 .steps li + li { border-left: 1px solid var(--line); padding-left: 24px; }
 .steps .n { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
 .steps h3 { margin: 36px 0 10px; font-size: 28px; }
 .steps p { font-size: var(--fs-body); }
 
-.entry .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); }
+.entry .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); }
 .entry .word { width: min(100%, 440px); height: auto; }
 .entry .pos { margin-top: 20px; }
 .entry .def { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--fg); }
 .entry .def + p { margin-top: 28px; }
 
-.coach .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+.coach .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
 .coach img { aspect-ratio: 4 / 5; }
 .coach h2 { margin: 18px 0 28px; }
 .coach p + p { margin-top: 16px; }
 .coach blockquote { margin: 40px 0; padding-left: 20px; border-left: 3px solid; border-image: var(--foil) 1; }
 .coach blockquote p { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--fg); }
-.coach blockquote cite { display: block; font-style: normal; font-family: var(--small); letter-spacing: .08em; text-transform: uppercase; font-size: var(--fs-label); color: var(--mute); margin-top: 8px; }
-.also { grid-column: 2; display: grid; grid-template-columns: 140px 1fr; gap: 28px; margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line); }
+.coach blockquote cite { display: block; font-style: normal; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); margin-top: 8px; }
+.also { grid-column: 2; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 28px; margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line); }
 .also img { aspect-ratio: 1; }
 .also h3 { margin: 12px 0 14px; font-size: 26px; }
 .also p + p { margin-top: 14px; }
@@ -60,21 +61,21 @@
 .creds { list-style: none; border-top: 2px solid var(--rule); }
 .creds li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
 
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--rule); }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
 .quotes figure { padding: 28px 28px 0 0; }
 .quotes figure + figure { border-left: 1px solid var(--line); padding-left: 28px; }
 .quotes blockquote { font-size: var(--fs-body); line-height: 1.65; color: var(--fg); }
-.quotes figcaption { margin-top: 20px; font-family: var(--small); letter-spacing: .08em; text-transform: uppercase; font-size: var(--fs-label); color: var(--mute); }
+.quotes figcaption { margin-top: 20px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
 
 @media (max-width: 900px) {
-  .hero .wrap, .entry .wrap, .coach .wrap { grid-template-columns: 1fr; }
-  .also { grid-column: 1; grid-template-columns: 96px 1fr; }
-  .steps, .quotes { grid-template-columns: 1fr 1fr; }
+  .hero .wrap, .entry .wrap, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
+  .also { grid-column: 1; grid-template-columns: 96px minmax(0, 1fr); }
+  .steps, .quotes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
   .quotes figure:nth-child(3) { display: none; }
 }
 @media (max-width: 560px) {
-  .steps, .quotes { grid-template-columns: 1fr; }
+  .steps, .quotes { grid-template-columns: minmax(0, 1fr); }
   .steps li + li, .quotes figure + figure { border-left: 0; padding-left: 0; }
   .steps h3 { margin-top: 16px; }
   .quotes figure { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
@@ -91,6 +92,7 @@
       <a href="term.html">Term 4</a>
       <a href="blueprint.html">Blueprint</a>
       <a href="about.html">About</a>
+      <a href="blogs/resources/">Articles</a>
       <a href="contact.html">Contact</a>
     </nav>
     <a class="btn" href="contact.html">Book a call</a>
@@ -102,12 +104,11 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="label reveal">Youth strength and conditioning · Hawthorn East</p>
       <h1 class="reveal">Strength for young athletes</h1>
-      <p class="sub reveal">We coach athletes aged <strong>10 to 18</strong> in small groups at Grouse Studio, and we test everyone when they start and again when they finish. You see both results.</p>
+      <p class="sub reveal">We coach athletes aged <strong>10 to 18</strong> in small groups at Grouse Studio in Hawthorn East, and we test everyone when they start and again when they finish. You see both results.</p>
       <div class="cta reveal">
         <a class="btn" href="contact.html">Book a 15-minute call</a>
-        <a class="link" href="#programs">See programs ↓</a>
+        <a class="link" href="#programs">See programs</a>
       </div>
     </div>
     <div class="reveal">
@@ -120,7 +121,7 @@
           <tr><th>10 m sprint</th><td>−0.12<small>s</small></td><td>−0.25<small>s</small></td></tr>
         </tbody>
       </table>
-      <p class="foot">Five-day holiday programs · tested on day one and day five</p>
+      <p class="foot">Five-day holiday programs, tested on day one and day five</p>
     </div>
   </div>
 </section>
@@ -134,12 +135,12 @@
       <span class="m" style="grid-column: 2">Oct</span><span class="m" style="grid-column: 6">Nov</span><span class="m" style="grid-column: 11">Dec</span>
       <span class="name" style="grid-row: 2">Term 4</span>
       <span class="bar" style="grid-row: 2; grid-column: 3 / 14"></span>
-      <span class="notch" style="grid-row: 2; grid-column: 3"></span><span class="notch" style="grid-row: 2; grid-column: 13"></span>
+      <span class="split-mark" style="grid-row: 2; grid-column: 3"></span><span class="split-mark" style="grid-row: 2; grid-column: 13"></span>
       <span class="tag" style="grid-row: 3; grid-column: 3 / 6">Test</span><span class="tag end" style="grid-row: 3; grid-column: 11 / 14">Re-test</span>
       <i class="now" hidden><b class="foil">This week</b></i>
     </div>
     <ol class="agenda reveal">
-      <li><a href="term.html"><span class="when num">5 Oct – 18 Dec</span><span class="what"><strong>Term 4</strong>Ten weekly sessions. Testing in week 1, re-testing 14–18 Dec.</span><span class="price">From $450 →</span></a></li>
+      <li><a href="term.html"><span class="when num">5 Oct to 18 Dec</span><span class="what"><strong>Term 4</strong>Ten weekly sessions. Testing in week 1, re-testing 14 to 18 Dec.</span><span class="price">From $450</span></a></li>
     </ol>
   </div>
 </section>
@@ -156,8 +157,8 @@
     <div class="table reveal">
       <div class="row thead"><span>Program</span><span>Dates</span><span>Ages</span><span>Group</span><span>Price</span><span></span></div>
       <a class="row" href="term.html">
-        <div><h3>Term 4</h3><p>One coached session a week for ten weeks. Advanced is for athletes who've already done a full term.</p></div>
-        <span><span class="k">Dates</span>5 Oct – 18 Dec</span><span><span class="k">Ages</span>10–18</span><span><span class="k">Group</span>Max 8 · Advanced max 4</span><span class="price"><span class="k">Price</span>$450 · $650</span><span class="arrow">→</span>
+        <div><h3>Term 4</h3><p>One coached session a week for ten weeks. Advanced is for athletes who’ve already done a full term.</p></div>
+        <span><span class="k">Dates</span>5 Oct to 18 Dec</span><span><span class="k">Ages</span>10 to 18</span><span><span class="k">Group</span>Max 8, Advanced max 4</span><span class="price"><span class="k">Price</span>$450 or $650</span><span class="arrow">→</span>
       </a>
       <a class="row" href="blueprint.html">
         <div><h3>The Blueprint</h3><p>For athletes with their own gym. We write the program, and every 5 to 7 weeks we meet to update it.</p></div>
@@ -186,11 +187,11 @@
   <div class="wrap">
     <div class="reveal">
       <span class="word foil-logo" role="img" aria-label="SISU"></span>
-      <p class="pos label">/ˈsi.su/ · noun · Finnish</p>
+      <p class="pos label">/ˈsi.su/ (noun, Finnish)</p>
     </div>
     <div class="reveal">
       <p class="def">The will to keep going when it gets hard, without making a fuss about it.</p>
-      <p>It's where the name comes from. We test the physical side. Sisu shows up in other ways, like an athlete coming back the week after a bad game and doing the work.</p>
+      <p>It’s where the name comes from. We test the physical side. Sisu shows up in other ways, like an athlete coming back the week after a bad game and doing the work.</p>
     </div>
   </div>
 </section>
@@ -199,10 +200,9 @@
   <div class="wrap">
     <img class="photo reveal" src="assets/img/bw/0F8A7270.jpg" alt="Ben Plowman coaching" loading="lazy">
     <div>
-      <p class="label reveal">Founder</p>
       <h2 class="reveal">Ben Plowman</h2>
-      <p class="reveal">I've played basketball most of my life and I still coach it most weekends, at Hawthorn Magic in the VJBL and at Balwyn Blazers, where I've been head coach since 2017. SISU started on that sideline. I kept watching talented kids fade late in games, and more often than not the missing piece was strength and fitness.</p>
-      <p class="reveal">I keep my coaching calm and methodical. I'll spot what's off in an athlete's movement before they feel it, and I explain the why, to the kids and to their parents.</p>
+      <p class="reveal">I’ve played basketball most of my life and I still coach it most weekends, at Hawthorn Magic in the VJBL and at Balwyn Blazers, where I’ve been head coach since 2017. SISU started on that sideline. I kept watching talented kids fade late in games, and more often than not the missing piece was strength and fitness.</p>
+      <p class="reveal">I keep my coaching calm and methodical. I’ll spot what’s off in an athlete’s movement before they feel it, and I explain the why, to the kids and to their parents.</p>
       <blockquote class="reveal"><p>Rep 8 is where SISU starts</p><cite>Ben</cite></blockquote>
       <ul class="creds reveal">
         <li>Founder, SISU</li>
@@ -216,10 +216,9 @@
     <div class="also reveal">
       <img class="photo" src="assets/img/bw/josh.jpg" alt="Josh Chiodo" loading="lazy">
       <div>
-        <p class="label">Co-owner</p>
         <h3>Josh Chiodo</h3>
-        <p>I train for things with start lines. Mostly ultra marathons and trail races, with lifting alongside, because I reckon training more than one thing keeps you better for longer. I'm a dad, and I've coached people of every age for the better part of a decade.</p>
-        <p>In a SISU session I want the kids enjoying themselves first. From there it's about exploring what their body can do.</p>
+        <p>I train for things with start lines. Mostly ultra marathons and trail races, with lifting alongside, because I reckon training more than one thing keeps you better for longer. I’m a dad, and I’ve coached people of every age for the better part of a decade.</p>
+        <p>In a SISU session I want the kids enjoying themselves first. From there it’s about exploring what their body can do.</p>
         <ul class="creds">
           <li>Co-owner, SISU</li>
           <li>Founder, Grouse Studio</li>
@@ -241,13 +240,13 @@
 <section>
   <div class="wrap">
     <div class="head">
-      <p class="label reveal">Parents · 11 Google reviews</p>
       <h2 class="reveal">Rated 5.0</h2>
+      <p class="reveal">From 11 Google reviews by parents.</p>
     </div>
     <div class="quotes">
-      <figure class="reveal"><blockquote>“In just a few weeks, Leo's standing long jump improved from <span class="num">2.12m to 2.40m</span>. Exceeded our expectations. Measurable, consistent, and Leo has loved every session.”</blockquote><figcaption>Will · Term S&amp;C</figcaption></figure>
-      <figure class="reveal"><blockquote>“His speed, jump and strength gains have been significant. Ben has been a diligent and caring coach and always takes the time to explain the training program to parents.”</blockquote><figcaption>Blake · Holiday and term S&amp;C</figcaption></figure>
-      <figure class="reveal"><blockquote>“Ben's coaching is outstanding. Dedicated to reviewing individual movement, performance, and progress. Highly recommended.”</blockquote><figcaption>Kimberly · Holiday program</figcaption></figure>
+      <figure class="reveal"><blockquote>“In just a few weeks, Leo’s standing long jump improved from <span class="num">2.12m to 2.40m</span>. Exceeded our expectations. Measurable, consistent, and Leo has loved every session.”</blockquote><figcaption>Will<br>Term S&amp;C</figcaption></figure>
+      <figure class="reveal"><blockquote>“His speed, jump and strength gains have been significant. Ben has been a diligent and caring coach and always takes the time to explain the training program to parents.”</blockquote><figcaption>Blake<br>Holiday and term S&amp;C</figcaption></figure>
+      <figure class="reveal"><blockquote>“Ben’s coaching is outstanding. Dedicated to reviewing individual movement, performance, and progress. Highly recommended.”</blockquote><figcaption>Kimberly<br>Holiday program</figcaption></figure>
     </div>
   </div>
 </section>
@@ -256,7 +255,7 @@
   <div class="wrap">
     <div>
       <h2 class="reveal">Start with a call</h2>
-      <p class="reveal">Fifteen minutes on the phone. Tell us about your athlete and we'll tell you where to start.</p>
+      <p class="reveal">Fifteen minutes on the phone. Tell us about your athlete and we’ll tell you where to start.</p>
     </div>
     <div class="cta reveal">
       <a class="btn" href="contact.html">Book a call</a>
@@ -272,7 +271,7 @@
     <div class="cols">
       <div><img src="assets/brand/logo-full.png" alt="SISU Training Academy"><p>Grouse Studio<br>Hawthorn East, Melbourne</p></div>
       <ul><li><a href="term.html">Term 4</a></li><li><a href="blueprint.html">The Blueprint</a></li></ul>
-      <ul><li><a href="about.html">About</a></li><li><a href="about.html#partners">Club partners</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="about.html">About</a></li><li><a href="about.html#partners">Club partners</a></li><li><a href="blogs/resources/">Articles</a></li><li><a href="contact.html">Contact</a></li></ul>
       <ul><li><a href="https://www.instagram.com/sisu_training_academy/" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@SiSUTrainingAcademy" rel="noopener">YouTube</a></li><li><a href="mailto:sisutrainingacademy@gmail.com">sisutrainingacademy@gmail.com</a></li></ul>
     </div>
     <p class="fine">© <span id="yr">2026</span> SISU Training Academy</p>

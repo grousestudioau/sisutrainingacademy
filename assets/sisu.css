@@ -21,8 +21,8 @@
   --line: rgba(255,255,255,.14);
   --rule: #ffffff;        /* heavy rule under table heads */
   --btn-bg: #ffffff; --btn-fg: #0b0b0c;
-  --gold: #c9a84c;        /* SISU gold. Only ever as foil, below. */
-  --foil: linear-gradient(115deg, #8b6b22 0%, #c9a84c 22%, #f2dfa2 40%, #c9a84c 56%, #a6832f 76%, #e0c674 92%, #b8963f 100%); /* static sheen, never animated */
+  --accent: #ff6633;      /* Grouse orange, the link between the two sites. One touch per section, never on buttons, headings or backgrounds. */
+  --foil: linear-gradient(var(--accent), var(--accent)); /* flat, as an image so .foil-rule's border-image still works */
   --display: 'ironstrike', system-ui, sans-serif;  /* Adobe Fonts kit ccu5clg, shared with Grouse */
   --small: 'Optician Sans', system-ui, sans-serif; /* labels only */
   --body: 'Helvetica Neue', HelveticaNeue, Helvetica, Arial, sans-serif;
@@ -60,7 +60,9 @@ strong, .fact { color: var(--fg); font-weight: 500; }
 .mute { color: var(--mute); }
 .num, .price { font-variant-numeric: tabular-nums; }
 .foil { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.foil-logo { display: block; background: var(--foil); aspect-ratio: 640 / 168;
+.foil-logo { display: block; aspect-ratio: 640 / 168;
+  /* white wordmark, Grouse orange only on the swoosh under the first S: it is alone in the bottom-left 20% x 14% of wordmark.png (x 0-125, y 146-167 of 640 x 168) */
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 21% 15% no-repeat, var(--fg);
   -webkit-mask: url('brand/wordmark.png') left center / contain no-repeat; mask: url('brand/wordmark.png') left center / contain no-repeat; }
 .foil-rule { border-left: 3px solid; border-image: var(--foil) 1; }
 

@@ -53,9 +53,9 @@
 .coach blockquote { margin: 40px 0; padding-left: 20px; border-left: 3px solid; border-image: var(--foil) 1; }
 .coach blockquote p { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--fg); }
 .coach blockquote cite { display: block; font-style: normal; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); margin-top: 8px; }
-.also { grid-column: 2; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 28px; margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line); }
-.also img { aspect-ratio: 1; }
-.also h3 { margin: 12px 0 14px; font-size: 26px; }
+.also { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
+.also img { aspect-ratio: 1; width: min(100%, 320px); }
+.also h2 { margin: 18px 0 28px; }
 .also p + p { margin-top: 14px; }
 .also .creds { margin-top: 20px; }
 .creds { list-style: none; border-top: 2px solid var(--rule); }
@@ -69,7 +69,9 @@
 
 @media (max-width: 900px) {
   .hero .wrap, .entry .wrap, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
-  .also { grid-column: 1; grid-template-columns: 96px minmax(0, 1fr); }
+  .also { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .also img { width: 160px; }
+  .also h2 { margin-top: 0; }
   .steps, .quotes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
   .quotes figure:nth-child(3) { display: none; }
@@ -91,6 +93,7 @@
     <nav>
       <a href="term.html">Term 1</a>
       <a href="holiday.html">Holidays</a>
+      <a href="basketball.html">Basketball</a>
       <a href="blueprint.html">Blueprint</a>
       <a href="about.html">About</a>
       <a href="blogs/resources/">Articles</a>
@@ -168,14 +171,14 @@
       </a>
       <a class="row" href="holiday.html">
         <div><h3>Summer holidays</h3><p>Five days in a row, 11am to 12pm. Come for the week or drop in.</p></div>
-        <span><span class="k">Dates</span>14 to 18 Dec, 17 to 21 Jan</span><span><span class="k">Ages</span>10 to 18</span><span><span class="k">Group</span>Max 8</span><span class="price"><span class="k">Price</span>$275 or $60 a day</span><span class="arrow">→</span>
+        <span><span class="k">Dates</span>Dec and Jan</span><span><span class="k">Ages</span>10 to 18</span><span><span class="k">Group</span>Max 8</span><span class="price"><span class="k">Price</span>From $60</span><span class="arrow">→</span>
       </a>
       <a class="row" href="blueprint.html">
         <div><h3>The Blueprint</h3><p>For athletes with their own gym. We write the program, and every 5 to 7 weeks we meet to update it.</p></div>
         <span><span class="k">Dates</span>Start any time</span><span><span class="k">Ages</span>15+</span><span><span class="k">Group</span>1:1, online</span><span class="price"><span class="k">Price</span>From $220</span><span class="arrow">→</span>
       </a>
     </div>
-    <p class="aside reveal"><strong>Basketball coaching</strong> is run by Ben separately from SISU. For his availability, call him on <a class="link num" href="tel:0437693699">0437 693 699</a>.</p>
+    <p class="aside reveal"><strong>Basketball training</strong> with Ben, in small groups or private sessions. <a class="link" href="basketball.html">Times and prices</a></p>
   </div>
 </section>
 
@@ -226,7 +229,7 @@
     <div class="also reveal">
       <img class="photo" src="assets/img/bw/josh.jpg" alt="Josh Chiodo" loading="lazy">
       <div>
-        <h3>Josh Chiodo</h3>
+        <h2>Josh Chiodo</h2>
         <p>I train for things with start lines. Mostly ultra marathons and trail races, with lifting alongside, because I reckon training more than one thing keeps you better for longer. I’m a dad, and I’ve coached people of every age for the better part of a decade.</p>
         <p>In a SISU session I want the kids enjoying themselves first. From there it’s about exploring what their body can do.</p>
         <ul class="creds">
@@ -280,7 +283,7 @@
   <div class="wrap">
     <div class="cols">
       <div><img src="assets/brand/logo-full.png" alt="SISU Training Academy"><p>Grouse Studio<br>Hawthorn East, Melbourne</p></div>
-      <ul><li><a href="term.html">Term 1</a></li><li><a href="holiday.html">Summer holidays</a></li><li><a href="blueprint.html">The Blueprint</a></li></ul>
+      <ul><li><a href="term.html">Term 1</a></li><li><a href="holiday.html">Summer holidays</a></li><li><a href="basketball.html">Basketball</a></li><li><a href="blueprint.html">The Blueprint</a></li></ul>
       <ul><li><a href="about.html">About</a></li><li><a href="about.html#partners">Club partners</a></li><li><a href="blogs/resources/">Articles</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://grousestudio.au/privacy-policy/">Privacy policy</a></li></ul>
       <ul><li><a href="https://www.instagram.com/sisu_training_academy/" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@SiSUTrainingAcademy" rel="noopener">YouTube</a></li><li><a href="mailto:sisutrainingacademy@gmail.com">sisutrainingacademy@gmail.com</a></li></ul>
     </div>

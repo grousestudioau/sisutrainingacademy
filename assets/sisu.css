@@ -59,7 +59,7 @@ strong, .fact { color: var(--fg); font-weight: 500; }
 .label { line-height: 1.35; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
 .mute { color: var(--mute); }
 .num, .price { font-variant-numeric: tabular-nums; }
-.foil { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.foil { color: var(--accent) !important; }
 .foil-logo { display: block; aspect-ratio: 640 / 168;
   /* white wordmark, Grouse orange only on the swoosh under the first S: it is alone in the bottom-left 20% x 14% of wordmark.png (x 0-125, y 146-167 of 640 x 168) */
   background: linear-gradient(var(--accent), var(--accent)) left bottom / 21% 15% no-repeat, var(--fg);
@@ -145,7 +145,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 /* facts: label and value pairs, the program at a glance */
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 2px solid var(--rule); }
 .facts dt, .facts dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.facts dt { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-right: 28px; align-self: center; }
+.facts dt { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-right: 28px; display: flex; align-items: center; }
 .facts dd { color: var(--fg); font-size: var(--fs-body); min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .facts dt { padding-right: 16px; } }
 
@@ -230,7 +230,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .site-foot { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: var(--fs-small); color: var(--text); }
 .site-foot .cols { display: flex; flex-wrap: wrap; gap: 40px 72px; }
 .site-foot img { height: 40px; width: auto; margin-bottom: 16px; }
-.site-foot ul { list-style: none; display: grid; gap: 8px; }
+.site-foot ul { list-style: none; display: grid; gap: 8px; align-content: start; }
 .site-foot a { text-decoration: none; }
 .site-foot a:hover { color: var(--fg); }
 .site-foot .fine { margin-top: 56px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }

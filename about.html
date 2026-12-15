@@ -36,9 +36,9 @@
 .coach blockquote cite { display: block; font-style: normal; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); margin-top: 8px; }
 .creds { list-style: none; border-top: 2px solid var(--rule); }
 .creds li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
-.also { grid-column: 2; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 28px; margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line); }
-.also img { aspect-ratio: 1; }
-.also h3 { margin: 12px 0 14px; font-size: 26px; }
+.also { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
+.also img { aspect-ratio: 1; width: min(100%, 320px); }
+.also h2 { margin: 18px 0 28px; }
 .also p + p { margin-top: 14px; }
 .also .creds { margin-top: 20px; }
 
@@ -55,7 +55,9 @@
 
 @media (max-width: 900px) {
   .entry .wrap, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
-  .also { grid-column: 1; grid-template-columns: 96px minmax(0, 1fr); }
+  .also { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .also img { width: 160px; }
+  .also h2 { margin-top: 0; }
   .clubs { grid-template-columns: minmax(0, 1fr); }
   .clubs > div + div { border-left: 0; padding-left: 0; margin-top: 28px; border-top: 1px solid var(--line); }
 }
@@ -70,6 +72,7 @@
     <nav>
       <a href="term.html">Term 1</a>
       <a href="holiday.html">Holidays</a>
+      <a href="basketball.html">Basketball</a>
       <a href="blueprint.html">Blueprint</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="blogs/resources/">Articles</a>
@@ -124,7 +127,7 @@
     <div class="also reveal">
       <img class="photo" src="assets/img/bw/josh.jpg" alt="Josh Chiodo" loading="lazy">
       <div>
-        <h3>Josh Chiodo</h3>
+        <h2>Josh Chiodo</h2>
         <p>I train for things with start lines. Mostly ultra marathons and trail races, with lifting alongside, because I reckon training more than one thing keeps you better for longer. I’m a dad, and I’ve coached people of every age for the better part of a decade.</p>
         <p>In a SISU session I want the kids enjoying themselves first. From there it’s about exploring what their body can do.</p>
         <ul class="creds">
@@ -184,7 +187,7 @@
   <div class="wrap">
     <div class="cols">
       <div><img src="assets/brand/logo-full.png" alt="SISU Training Academy"><p>Grouse Studio<br>Hawthorn East, Melbourne</p></div>
-      <ul><li><a href="term.html">Term 1</a></li><li><a href="holiday.html">Summer holidays</a></li><li><a href="blueprint.html">The Blueprint</a></li></ul>
+      <ul><li><a href="term.html">Term 1</a></li><li><a href="holiday.html">Summer holidays</a></li><li><a href="basketball.html">Basketball</a></li><li><a href="blueprint.html">The Blueprint</a></li></ul>
       <ul><li><a href="about.html">About</a></li><li><a href="about.html#partners">Club partners</a></li><li><a href="blogs/resources/">Articles</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://grousestudio.au/privacy-policy/">Privacy policy</a></li></ul>
       <ul><li><a href="https://www.instagram.com/sisu_training_academy/" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@SiSUTrainingAcademy" rel="noopener">YouTube</a></li><li><a href="mailto:sisutrainingacademy@gmail.com">sisutrainingacademy@gmail.com</a></li></ul>
     </div>

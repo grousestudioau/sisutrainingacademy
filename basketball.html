@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js')</script>
+<title>Basketball training with Ben Plowman · SISU Training Academy</title>
+<meta name="description" content="Private and small-group basketball training with Ben Plowman in Melbourne's east. Small groups from $65 a session at Balwyn High School, private sessions $90 plus court hire.">
+<link rel="canonical" href="https://sisutrainingacademy.com/basketball.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SISU Training Academy">
+<meta property="og:title" content="Basketball training with Ben Plowman · SISU Training Academy">
+<meta property="og:description" content="Private and small-group basketball training with Ben Plowman in Melbourne's east. Small groups from $65 a session at Balwyn High School, private sessions $90 plus court hire.">
+<meta property="og:url" content="https://sisutrainingacademy.com/basketball.html">
+<meta property="og:image" content="https://sisutrainingacademy.com/assets/brand/og.jpg">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="assets/brand/favicon.png">
+<link rel="stylesheet" href="https://use.typekit.net/ccu5clg.css">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="stylesheet" href="assets/sisu.css">
+<style>
+.page-head h1 { font-size: clamp(38px, 5.6vw, 80px); }
+.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
+.passes > div { padding: 28px 28px 0 0; display: flex; flex-direction: column; }
+.passes > div + div { border-left: 1px solid var(--line); padding-left: 28px; }
+.passes h3 { font-size: 30px; margin-bottom: 18px; }
+.passes > div > p { font-size: var(--fs-body); }
+.passes .price { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 44px; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.passes .price small { display: block; margin-top: 12px; font-family: var(--small); font-style: normal; font-weight: 400; font-size: var(--fs-label); line-height: 1.35; color: var(--mute); }
+.passes .facts { margin: 22px 0 28px; }
+.passes .btn { margin-top: auto; align-self: flex-start; }
+
+.plan { list-style: none; margin-top: 22px; border-top: 1px solid var(--line); }
+.plan li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
+.plan li .num { color: var(--mute); white-space: nowrap; }
+
+.ptable { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: var(--fs-small); }
+.ptable th, .ptable td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; color: var(--fg); }
+.ptable thead th { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); border-bottom: 2px solid var(--rule); }
+.ptable td { font-variant-numeric: tabular-nums; }
+
+.coach .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+.coach img { aspect-ratio: 4 / 5; }
+.coach h2 { margin: 18px 0 28px; }
+.creds { list-style: none; border-top: 2px solid var(--rule); margin-top: 24px; }
+.creds li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
+.split .creds { margin-top: 0; }
+
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
+.quotes figure { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); }
+.quotes figure:nth-child(even) { border-left: 1px solid var(--line); padding-left: 28px; }
+.quotes blockquote { font-size: var(--fs-body); line-height: 1.65; color: var(--fg); }
+.quotes figcaption { margin-top: 20px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
+
+.profile h3 { margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--rule); font-size: 24px; }
+.profile h3:first-of-type { margin-top: 0; }
+.form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form legend { font-size: var(--fs-small); color: var(--text); margin-bottom: 10px; padding: 0; }
+.form .checks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.form .checks legend { width: 100%; }
+.form .checks label { display: flex; gap: 10px; align-items: center; color: var(--fg); margin: 0; }
+.form .checks input { width: 20px; height: 20px; padding: 0; flex: none; -webkit-appearance: checkbox; appearance: auto; accent-color: #fff; }
+.form .days4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+.form .days4 legend { grid-column: 1 / -1; }
+
+@media (max-width: 900px) { .coach .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) {
+  .passes, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .passes > div + div { border-left: 0; padding-left: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+  .quotes figure:nth-child(even) { border-left: 0; padding-left: 0; }
+  .form .days4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/brand/wordmark.png" alt="SISU Training Academy"></a>
+    <nav>
+      <a href="term.html">Term 1</a>
+      <a href="holiday.html">Holidays</a>
+      <a href="basketball.html" aria-current="page">Basketball</a>
+      <a href="blueprint.html">Blueprint</a>
+      <a href="about.html">About</a>
+      <a href="blogs/resources/">Articles</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn" href="contact.html">Book a call</a>
+  </div>
+</header>
+
+<main>
+
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <h1 class="reveal">Basketball</h1>
+      <p class="sub reveal">Private sessions and small groups with Ben Plowman. Every athlete gets a plan built around their own game, so they work on what matters most next.</p>
+      <div class="cta reveal">
+        <a class="btn" href="#profile">Book a session</a>
+        <a class="link" href="#prices">Prices</a>
+      </div>
+    </div>
+    <dl class="facts reveal">
+      <dt>Small group</dt><dd>From $65 a session, max 4, at Balwyn High School</dd>
+      <dt>Private</dt><dd>$90 a session plus court hire, at a court near you</dd>
+      <dt>Runs</dt><dd>In school terms, with holiday sessions on request</dd>
+      <dt>Coach</dt><dd>Ben Plowman</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="split" id="open-court">
+  <div class="wrap">
+    <div class="head">
+      <p class="label foil reveal">School holidays</p>
+      <h2 class="reveal">Open court</h2>
+      <p class="reveal">An hour on court with Ben. Work on your skills, get shots up and play some games. Bring siblings, friends and teammates.</p>
+    </div>
+    <div class="reveal">
+      <dl class="facts">
+        <dt>Dates</dt><dd>Sun 17 Jan and Thu 21 Jan, 12:30 to 1:30pm</dd>
+        <dt>Where</dt><dd>Boroondara Sports Complex, 271c Belmore Rd, North Balwyn</dd>
+        <dt>Ages</dt><dd>8 to 14</dd>
+        <dt>Cost</dt><dd>$10 cash on the day</dd>
+        <dt>Spots</dt><dd>20 a session</dd>
+      </dl>
+      <p style="margin-top: 20px">Half the court is skills and drills. The other half is free shooting and 2-on-2 or 3-on-3, with Ben moving between them, so ask questions as you go.</p>
+      <form class="form" data-endpoint="https://formspree.io/f/xojgdvpp" style="margin-top: 32px">
+        <input type="hidden" name="_subject" value="Holiday Open Court registration">
+        <input type="hidden" name="form_name" value="Holiday Open Court (Jan)">
+        <div><label for="c-athlete">Athlete</label><input id="c-athlete" type="text" name="athlete_name" required></div>
+        <div><label for="c-parent">Parent or guardian</label><input id="c-parent" type="text" name="parent_name" autocomplete="name" required></div>
+        <div><label for="c-phone">Parent or guardian phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel" required></div>
+        <div><label for="c-age">Age</label>
+          <select id="c-age" name="age" required><option value="" disabled selected>Select</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+        <div><label for="c-club">Club (optional)</label><input id="c-club" type="text" name="club"></div>
+        <div><label for="c-session">Which session?</label>
+          <select id="c-session" name="session" required><option value="" disabled selected>Select</option><option>Sun 17 Jan, 12:30–1:30pm</option><option>Thu 21 Jan, 12:30–1:30pm</option><option>Both sessions</option></select></div>
+        <p class="form-error" hidden>That didn’t send. Try again, or call Ben on 0437 693 699.</p>
+        <div class="actions"><button class="btn" type="submit">Lock in a spot</button><span class="note">One form per athlete. Pay $10 cash on the day.</span></div>
+      </form>
+      <div class="form-done" hidden>
+        <h3>You’re in</h3>
+        <p>See you on court, and bring $10 cash on the day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Two ways to train</h2>
+      <p class="reveal">Here’s what a typical hour looks like in each. Every session is adjusted to your athlete’s plan.</p>
+    </div>
+    <div class="passes reveal">
+      <div>
+        <h3>Skill training</h3>
+        <p>Coaching-led and technical. We slow things down to fix the details, then build them back up to game speed.</p>
+        <ol class="plan">
+          <li><span>Warm-up and movement prep</span><span class="num">10 min</span></li>
+          <li><span>Ball handling from their plan</span><span class="num">15 min</span></li>
+          <li><span>Finishing and footwork</span><span class="num">15 min</span></li>
+          <li><span>Shooting with game reads</span><span class="num">15 min</span></li>
+          <li><span>Review and home practice</span><span class="num">5 min</span></li>
+        </ol>
+        <dl class="facts">
+          <dt>Intensity</dt><dd>Moderate</dd>
+          <dt>Who comes</dt><dd>Just your athlete</dd>
+          <dt>Small group</dt><dd>From $65 a session</dd>
+          <dt>Private</dt><dd>$90 a session, plus court hire</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Basketball workout</h3>
+        <p>Fitness-based and a lot harder. Cardio, strength and conditioning with a basketball, at game intensity, with very little rest.</p>
+        <ol class="plan">
+          <li><span>Dynamic warm-up</span><span class="num">10 min</span></li>
+          <li><span>Sprint-to-shot conditioning sets</span><span class="num">15 min</span></li>
+          <li><span>Strength and jump power</span><span class="num">15 min</span></li>
+          <li><span>Finishing under fatigue</span><span class="num">15 min</span></li>
+          <li><span>Cool-down</span><span class="num">5 min</span></li>
+        </ol>
+        <dl class="facts">
+          <dt>Intensity</dt><dd>High</dd>
+          <dt>Who comes</dt><dd>Your athlete and a rebounder</dd>
+          <dt>Small group</dt><dd>Not available</dd>
+          <dt>Private</dt><dd>$90 a session, plus court hire</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="aside reveal"><strong>Why a rebounder?</strong> To keep the intensity up, Ben needs a second person rebounding and feeding the ball. Bring a parent, a friend or another player who trains with you and takes turns. If you’d like Ben to organise a rebounder, that costs extra (price to be confirmed). Private sessions can be skills, a workout or a mix. Small groups are skills only.</p>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Prices</h2>
+      <p class="reveal">Court hire depends on the venue and time, and is extra for private sessions.</p>
+    </div>
+    <div class="passes reveal">
+      <div>
+        <h3>Small group</h3>
+        <p class="price">$250<small>4-session pack, paid upfront, $62.50 a session</small></p>
+        <dl class="facts">
+          <dt>Drop-in</dt><dd>$65, if there’s room</dd>
+          <dt>Group</dt><dd>Max 4, skills only</dd>
+          <dt>Where</dt><dd>Balwyn High School, in line with school terms</dd>
+          <dt>Tue</dt><dd>7 to 8pm</dd>
+          <dt>Wed</dt><dd>6 to 7pm</dd>
+          <dt>Thu</dt><dd>5:30 to 6:30pm</dd>
+        </dl>
+        <a class="btn" href="#profile">Book small group</a>
+      </div>
+      <div>
+        <h3>Private</h3>
+        <p class="price">$90<small>a session for one athlete, plus court hire</small></p>
+        <table class="ptable">
+          <thead><tr><th>Athletes</th><th>Per session</th><th>Each</th></tr></thead>
+          <tbody>
+            <tr><th>1</th><td>$90</td><td>$90</td></tr>
+            <tr><th>2</th><td>$135</td><td>$67.50</td></tr>
+            <tr><th>3</th><td>$195</td><td>$65</td></tr>
+            <tr><th>4</th><td>$250</td><td class="foil">$62.50</td></tr>
+          </tbody>
+        </table>
+        <p style="margin: 16px 0 28px">Train on your own or bring friends. The more athletes, the less each pays.</p>
+        <a class="btn" href="#profile">Book private training</a>
+      </div>
+    </div>
+    <p class="aside reveal"><strong>School holidays?</strong> Holiday sessions run outside the term schedule. <a class="link" href="mailto:sisutrainingacademy@gmail.com?subject=Basketball%20holiday%20training">Email Ben</a> for times and prices.</p>
+  </div>
+</section>
+
+<section class="split">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Where we train</h2>
+      <p class="reveal">Small groups run at Balwyn High School. Ben books private sessions at the court that best suits your suburb and schedule. Have a court closer to you? Tell us in the athlete profile.</p>
+    </div>
+    <ul class="creds reveal">
+      <li>State Basketball Centre, Wantirna South</li>
+      <li>MSAC, Albert Park</li>
+      <li>Boroondara Sports Complex, Balwyn North</li>
+      <li>Oakleigh Recreation Centre, Oakleigh</li>
+      <li>Nunawading Basketball Centre, Nunawading</li>
+      <li>Narrandjeri Stadium, Thornbury</li>
+      <li>Mullum Mullum Stadium, Donvale</li>
+      <li>Aqualink, Box Hill</li>
+    </ul>
+  </div>
+</section>
+
+<section class="coach">
+  <div class="wrap">
+    <img class="photo reveal" src="assets/img/bw/0F8A7270.jpg" alt="Ben Plowman coaching" loading="lazy">
+    <div>
+      <h2 class="reveal">Ben Plowman</h2>
+      <p class="reveal">Ben puts basketball coaching, player assessment and an Exercise Science background together to work out what each athlete should work on next.</p>
+      <ul class="creds reveal">
+        <li>VJBL head coach, Hawthorn Magic</li>
+        <li>Head coach, Balwyn Blazers (EDJBA), since 2017</li>
+        <li>30 years playing, 10 years coaching</li>
+        <li>Bachelor of Exercise Science</li>
+        <li>Certified personal trainer</li>
+        <li>Co-owner, Grouse Studio</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">From parents</h2>
+    </div>
+    <div class="quotes two">
+      <figure class="reveal"><blockquote>“We couldn’t be more impressed with how Ben worked with our son. He wanted to improve his jumping, speed and power for basketball and football, and after only two weeks saw real results and helped build his confidence.”</blockquote><figcaption>Jo and Sam W.</figcaption></figure>
+      <figure class="reveal"><blockquote>“My son has completed both a holiday and term time block of strength and conditioning training for basketball. His speed, jump and strength gains have been significant. Ben has been a diligent and caring coach and always takes the time to explain the training program to parents.”</blockquote><figcaption>Blake</figcaption></figure>
+      <figure class="reveal"><blockquote>“Ben is so knowledgeable and really took the time to get to know both my girls’ goals and strengths. My kids did not realise how hard they were working, they said the time flew by.”</blockquote><figcaption>Maria H.</figcaption></figure>
+      <figure class="reveal"><blockquote>“We have had the best experience with Ben and SISU for our two kids. Ben genuinely cares about what he does, and the kids are already seeing the benefits of the program.”</blockquote><figcaption>Chris S.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Athlete profile</h2>
+      <p class="reveal">Tell Ben about your athlete and how you’d like to train. He’ll be in touch within 24 hours to confirm a spot. It takes about four minutes.</p>
+    </div>
+    <form class="form profile reveal" data-endpoint="https://formspree.io/f/xojgdvpp">
+      <input type="hidden" name="_subject" value="SISU Athlete Profile">
+      <input type="hidden" name="form_name" value="Athlete Profile">
+
+      <h3 class="full">01 Athlete</h3>
+      <div><label for="p-name">Player name</label><input id="p-name" type="text" name="player_name" required></div>
+      <div><label for="p-dob">Date of birth</label><input id="p-dob" type="date" name="dob" required></div>
+      <div><label for="p-age">Age</label><input id="p-age" type="number" name="age" min="5" max="25" required></div>
+      <div><label for="p-school">School</label><input id="p-school" type="text" name="school"></div>
+      <div><label for="p-suburb">Suburb</label><input id="p-suburb" type="text" name="suburb"></div>
+      <div><label for="p-team">Current team</label><input id="p-team" type="text" name="current_team"></div>
+      <div><label for="p-rep">Representative club (if any)</label><input id="p-rep" type="text" name="rep_club"></div>
+      <div><label for="p-grade">Current grade</label><input id="p-grade" type="text" name="current_grade"></div>
+      <div><label for="p-height">Height</label><input id="p-height" type="text" name="height" placeholder="For example, 165cm"></div>
+      <div><label for="p-parent">Parent or guardian</label><input id="p-parent" type="text" name="parent_name" autocomplete="name" required></div>
+      <div><label for="p-phone">Phone</label><input id="p-phone" type="tel" name="phone" autocomplete="tel" required></div>
+      <div><label for="p-email">Email</label><input id="p-email" type="email" name="email" autocomplete="email" required></div>
+
+      <h3 class="full">02 How you’d like to train</h3>
+      <div><label for="p-type">Session type</label>
+        <select id="p-type" name="session_type" required><option value="" disabled selected>Select</option><option>Skill training</option><option>Basketball workout (fitness)</option><option>Mix of both (private only)</option><option>Not sure yet</option></select></div>
+      <div><label for="p-reb">Who will rebound for a workout?</label>
+        <select id="p-reb" name="rebounder"><option value="" selected>Select</option><option>A parent</option><option>A friend</option><option>Another player who trains with me (we take turns)</option><option>Please organise a rebounder (extra cost)</option></select></div>
+      <div><label for="p-format">Format</label>
+        <select id="p-format" name="preferred_format" required><option value="" disabled selected>Select</option><option>Small group ($250 for 4, or $65 drop-in)</option><option>Private, 1 athlete ($90 + court hire)</option><option>Private, 2 athletes ($135 + court hire)</option><option>Private, 3 athletes ($195 + court hire)</option><option>Private, 4 athletes ($250 + court hire)</option><option>Not sure yet</option></select></div>
+      <div><label for="p-slot">Small group time</label>
+        <select id="p-slot" name="small_group_slot"><option value="" selected>Select</option><option>Tuesday 7–8pm</option><option>Wednesday 6–7pm</option><option>Thursday 5:30–6:30pm</option><option>Any / flexible</option></select></div>
+      <div><label for="p-arr">Ongoing, or school holidays only?</label>
+        <select id="p-arr" name="arrangement_type"><option value="" selected>Select</option><option>Ongoing (school term)</option><option>School holidays only</option><option>Both / not sure</option></select></div>
+      <div><label for="p-sessions">How many sessions to start with?</label><input id="p-sessions" type="text" name="sessions_wanted" placeholder="4-session pack, drop-in, weekly private"></div>
+
+      <h3 class="full">03 Basketball background</h3>
+      <div><label for="p-years">Years playing</label>
+        <select id="p-years" name="years_played" required><option value="" disabled selected>Select</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+      <div><label for="p-level">Level</label>
+        <select id="p-level" name="level" required><option value="" disabled selected>Select</option><option>Beginner</option><option>Domestic</option><option>Representative</option><option>VJBL 1</option><option>VJBL VC</option><option>Big V</option><option>Other</option></select></div>
+      <div><label for="p-pos1">Main position</label>
+        <select id="p-pos1" name="primary_position"><option value="" selected>Select</option><option>Point guard</option><option>Shooting guard</option><option>Small forward</option><option>Power forward</option><option>Centre</option><option>Unsure</option></select></div>
+      <div><label for="p-pos2">Second position (optional)</label>
+        <select id="p-pos2" name="secondary_position"><option value="" selected>Select</option><option>Point guard</option><option>Shooting guard</option><option>Small forward</option><option>Power forward</option><option>Centre</option><option>None</option></select></div>
+      <div><label for="p-hand">Dominant hand</label>
+        <select id="p-hand" name="dominant_hand"><option value="" selected>Select</option><option>Right</option><option>Left</option></select></div>
+      <div><label for="p-film">Game footage links (optional)</label><input id="p-film" type="text" name="footage_links" placeholder="YouTube links"></div>
+
+      <h3 class="full">04 Training so far</h3>
+      <fieldset class="full checks"><legend>What have they done?</legend>
+        <label><input type="checkbox" name="training_history" value="Private skills"> Private skills</label>
+        <label><input type="checkbox" name="training_history" value="Team training"> Team training</label>
+        <label><input type="checkbox" name="training_history" value="Strength and conditioning"> Strength and conditioning</label>
+        <label><input type="checkbox" name="training_history" value="Shooting machine"> Shooting machine</label>
+        <label><input type="checkbox" name="training_history" value="Representative program"> Representative program</label>
+        <label><input type="checkbox" name="training_history" value="Holiday camps"> Holiday camps</label>
+        <label><input type="checkbox" name="training_history" value="Online programs"> Online programs</label>
+      </fieldset>
+      <div><label for="p-venue">Closest venue</label>
+        <select id="p-venue" name="closest_facility"><option value="" selected>Select</option><option>Balwyn High School (Balwyn North)</option><option>Boroondara Sports Complex (Balwyn North)</option><option>Ashburton Pool &amp; Recreation Centre (Ashburton)</option><option>Deakin University Stadium (Burwood)</option><option>Aqualink (Box Hill)</option><option>Monash Sport, Caulfield (Caulfield East)</option><option>Nunawading Basketball Centre (Nunawading)</option><option>The Summit Sports Complex (Forest Hill)</option><option>Oakleigh Recreation Centre (Oakleigh)</option><option>Waverley Basketball Stadium (Mount Waverley)</option><option>Manningham DISC (Doncaster)</option><option>Leeds Street Sports Centre (Doncaster East)</option><option>MSAC (Albert Park)</option><option>Mullum Mullum Stadium (Donvale)</option><option>State Basketball Centre (Wantirna South)</option><option>Darebin Community Sports Stadium (Thornbury)</option><option>Narrandjeri Stadium (Thornbury)</option><option>Monash Sport, Clayton (Clayton)</option><option>Other</option></select></div>
+      <div><label for="p-venue2">Other venue (name and suburb)</label><input id="p-venue2" type="text" name="closest_facility_other"></div>
+      <fieldset class="full days4"><legend>Days a week they train now</legend>
+        <div><label for="p-d1">Basketball</label><input id="p-d1" type="number" name="days_basketball" min="0" max="7"></div>
+        <div><label for="p-d2">Gym</label><input id="p-d2" type="number" name="days_gym" min="0" max="7"></div>
+        <div><label for="p-d3">Games</label><input id="p-d3" type="number" name="days_games" min="0" max="7"></div>
+        <div><label for="p-d4">Recovery</label><input id="p-d4" type="number" name="days_recovery" min="0" max="7"></div>
+      </fieldset>
+
+      <h3 class="full">05 Goals</h3>
+      <div class="full"><label for="p-goal">Number one basketball goal</label><input id="p-goal" type="text" name="primary_goal" required placeholder="Make rep, start in my team, shoot better, get quicker"></div>
+      <div class="full"><label for="p-strength">Biggest strength on court right now</label><input id="p-strength" type="text" name="current_strength"></div>
+      <fieldset class="full checks"><legend>What they struggle with most (up to 3)</legend>
+        <label><input type="checkbox" name="struggles" value="Shooting"> Shooting</label>
+        <label><input type="checkbox" name="struggles" value="Ball handling"> Ball handling</label>
+        <label><input type="checkbox" name="struggles" value="Finishing"> Finishing</label>
+        <label><input type="checkbox" name="struggles" value="Passing"> Passing</label>
+        <label><input type="checkbox" name="struggles" value="Defence"> Defence</label>
+        <label><input type="checkbox" name="struggles" value="Speed"> Speed</label>
+        <label><input type="checkbox" name="struggles" value="Vertical jump"> Vertical jump</label>
+        <label><input type="checkbox" name="struggles" value="Confidence"> Confidence</label>
+        <label><input type="checkbox" name="struggles" value="Fitness"> Fitness</label>
+        <label><input type="checkbox" name="struggles" value="Basketball IQ"> Basketball IQ</label>
+        <label><input type="checkbox" name="struggles" value="Decision making"> Decision making</label>
+        <label><input type="checkbox" name="struggles" value="Strength"> Strength</label>
+        <label><input type="checkbox" name="struggles" value="Consistency"> Consistency</label>
+      </fieldset>
+      <div class="full"><label for="p-12">What would success look like in 12 months?</label><textarea id="p-12" name="success_12mo"></textarea></div>
+
+      <h3 class="full">06 Availability</h3>
+      <fieldset class="full checks"><legend>Which days suit you?</legend>
+        <label><input type="checkbox" name="days_available" value="Mon"> Mon</label>
+        <label><input type="checkbox" name="days_available" value="Tue"> Tue</label>
+        <label><input type="checkbox" name="days_available" value="Wed"> Wed</label>
+        <label><input type="checkbox" name="days_available" value="Thu"> Thu</label>
+        <label><input type="checkbox" name="days_available" value="Fri"> Fri</label>
+        <label><input type="checkbox" name="days_available" value="Sat"> Sat</label>
+        <label><input type="checkbox" name="days_available" value="Sun"> Sun</label>
+      </fieldset>
+      <fieldset class="full checks"><legend>Time of day</legend>
+        <label><input type="checkbox" name="time_of_day" value="Morning"> Morning</label>
+        <label><input type="checkbox" name="time_of_day" value="Afternoon"> Afternoon</label>
+        <label><input type="checkbox" name="time_of_day" value="Evening"> Evening</label>
+      </fieldset>
+
+      <h3 class="full">07 How did you hear about us?</h3>
+      <fieldset class="full checks"><legend>Tick all that apply</legend>
+        <label><input type="checkbox" name="referral_source" value="Google"> Google</label>
+        <label><input type="checkbox" name="referral_source" value="Instagram"> Instagram</label>
+        <label><input type="checkbox" name="referral_source" value="Facebook"> Facebook</label>
+        <label><input type="checkbox" name="referral_source" value="Friend or family"> Friend or family</label>
+        <label><input type="checkbox" name="referral_source" value="Coach"> Coach</label>
+        <label><input type="checkbox" name="referral_source" value="School"> School</label>
+        <label><input type="checkbox" name="referral_source" value="Balwyn Blazers"> Balwyn Blazers</label>
+        <label><input type="checkbox" name="referral_source" value="Hawthorn Magic"> Hawthorn Magic</label>
+        <label><input type="checkbox" name="referral_source" value="Other"> Other</label>
+      </fieldset>
+      <div class="full"><label for="p-ref">If other, where?</label><input id="p-ref" type="text" name="referral_other"></div>
+
+      <p class="form-error" hidden>That didn’t send. Try again, or call Ben on 0437 693 699.</p>
+      <div class="actions"><button class="btn" type="submit">Send athlete profile</button><span class="note">Your details go to Ben. He’ll be in touch within 24 hours.</span></div>
+    </form>
+    <div class="form-done" hidden>
+      <h3>Profile received</h3>
+      <p>Ben will read your athlete’s profile and be in touch within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="assets/brand/logo-full.png" alt="SISU Training Academy"><p>Grouse Studio<br>Hawthorn East, Melbourne</p></div>
+      <ul><li><a href="term.html">Term 1</a></li><li><a href="holiday.html">Summer holidays</a></li><li><a href="basketball.html">Basketball</a></li><li><a href="blueprint.html">The Blueprint</a></li></ul>
+      <ul><li><a href="about.html">About</a></li><li><a href="about.html#partners">Club partners</a></li><li><a href="blogs/resources/">Articles</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://grousestudio.au/privacy-policy/">Privacy policy</a></li></ul>
+      <ul><li><a href="https://www.instagram.com/sisu_training_academy/" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@SiSUTrainingAcademy" rel="noopener">YouTube</a></li><li><a href="mailto:sisutrainingacademy@gmail.com">sisutrainingacademy@gmail.com</a></li></ul>
+    </div>
+    <p class="fine">© <span id="yr">2026</span> SISU Training Academy</p>
+  </div>
+</footer>
+
+<script src="assets/sisu.js"></script>
+</body>
+</html>

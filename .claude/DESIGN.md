@@ -92,7 +92,7 @@ Fade up 16px, 0.8s, once. Nothing loops. No count-ups, shimmer, pulse or word-by
 
 ## Basketball
 
-Ben's basketball coaching is his own and isn't part of the combined business. SISU pages don't sell it. Where it comes up, it's one line: Ben runs it separately, contact him for availability.
+*Updated 15 Dec 2026 (Josh: "the basketball pages can go live"). This replaces the 27 Sep rule that SISU pages don't sell basketball.* Ben's basketball training has its own page, `basketball.html`: holiday open court, skill training and workouts, small-group and private prices, venues and the athlete profile form (Formspree `xojgdvpp`, the old site's endpoint). It's in the nav. The homepage and holiday page link to it in one line each.
 
 ## Content decisions (confirmed 27 Sep 2026)
 
@@ -110,7 +110,7 @@ Ben's basketball coaching is his own and isn't part of the combined business. SI
 
 `sisu-site/` is the GitHub Pages root. Pages: `index.html`, `term.html`, `blueprint.html`, `about.html` (includes club partners and the parent FAQ), `contact.html`, `404.html`. Shared: `assets/sisu.css`, `assets/sisu.js` (fade-in and every form: `<form data-endpoint>` followed by `.form-done`).
 
-Cut on 27 Sep 2026: holiday program (next one TBC), Open Day, duplicate registration form, basketball (Ben's own). On file in `_archive/` (not published): Rep Ready, the Cohort, colour photo originals.
+Cut on 27 Sep 2026: holiday program (next one TBC), Open Day, duplicate registration form, basketball (Ben's own). Holiday program (`holiday.html`) and basketball (`basketball.html`) came back on 15 Dec 2026. On file in `_archive/` (not published): Rep Ready, the Cohort, colour photo originals.
 
 **SEO:** each page has a title, description, canonical, Open Graph image (`assets/brand/og.jpg`) and `lang="en-AU"`. The homepage carries LocalBusiness structured data. `sitemap.xml`, `robots.txt` and `llms.txt` sit in the root. All of these assume **sisutrainingacademy.com**. If the domain changes, find and replace it across the root files.
 
@@ -133,6 +133,7 @@ The `.foil*` class names stay so the markup doesn't churn, but `--foil` is now f
 - The large SISU logo in the definition section (home and About)
 - The rule beside Ben's quote
 - The "This week" line in the Coming up planner
+- Added 15 Dec 2026 (Josh: use the orange more, every page should have it): one fact a parent decides on per section, in `.foil` text or a `.foil-rule`. Term: sibling "10% off", the new-athlete test dates, the 25-session note. Holidays: the Test / Re-test markers in the day grid, "No extra cost". Blueprint: check-ins every 5 to 7 weeks, the $120 progression price. Contact: the 5.0 rating. 404: the number. Still never on buttons, backgrounds, headings or body text.
 
 **Never:** buttons, backgrounds or panels, headings, body text, icons, card borders, animated shimmer, glow, or the header logo. Orange draws the eye to one thing; it never fills a surface.
 

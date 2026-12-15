@@ -144,7 +144,7 @@ The `.foil*` class names stay so the markup doesn't churn, but `--foil` is now f
 
 ## Coming up
 
-*Removed from the homepage 15 Dec 2026 (Josh: the site read too "tech"; sell sport, athletes and what parents need to know). The programs table carries the dates. Notes below kept for reference.*
+*15 Dec 2026: the planner stays (Josh: "that was the visual thing that was easy to understand at a glance"). The agenda list under it was cut because the programs table carries the same dates. The planner now shows on phones too, with a narrower name column.*
 
 A season planner like a coach's wall chart, on the homepage under the hero.
 

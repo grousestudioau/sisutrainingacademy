@@ -224,7 +224,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .agenda .what strong { margin-right: 10px; }
 .agenda .price { text-align: right; }
 @media (max-width: 760px) { .agenda .price { text-align: left; } }
-@media (max-width: 760px) { .planner { display: none; } .agenda a { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .planner { --lw: 72px; row-gap: 8px; } .planner .name { font-size: var(--fs-small); } .planner .bar, .planner .split-mark { height: 26px; } .planner .tag { font-size: 14px; } .planner .tag.jan { grid-row: 4 !important; } .planner .t1 { grid-row: 5 !important; } .planner .t1t { grid-row: 6 !important; } .agenda a { grid-template-columns: minmax(0, 1fr); } }
 
 /* photos: black and white, high contrast. Contrast is baked in by _tools/bw.py; the filter only catches untreated files. */
 .photo { filter: grayscale(1); object-fit: cover; width: 100%; }

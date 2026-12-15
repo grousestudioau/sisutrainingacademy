@@ -97,7 +97,7 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 - One thick diagonal orange band per shot (`.shot`), leaning like the shopfront paint, set with `--x` so it never crosses a face. It multiplies into the print, so it shows on light areas and sinks into black. On dark photos use `.lift`. `.pair` runs one band across two photos. The stripe counts as one of the page's orange touches.
 - The colour shot of the orange wall (Contact) is the only colour photo. It carries no stripe.
 - Photos as backgrounds (`.bg`, Josh 15 Dec: "use them as backgrounds, with gradients, small/big/hero"): every page head and the closing "call" section have a photo behind them. A dark gradient keeps the text side readable; facts and ledgers over a photo sit in a `.panel`. On phones the photo sits on top and fades out before the text.
-- The December 2026 shoot (assets/img/bw/*.jpg with plain names, e.g. sprint.jpg) came already edited in black and white. Those are only resized, not run through `_tools/bw.py`: bw.py turned darker skin to solid black. Raw colour photos still go through bw.py.
+- The December 2026 shoot (assets/img/bw/*.jpg with plain names, e.g. sprint.jpg) came already edited in black and white. Those are only resized, not run through `_tools/bw.py`: bw.py turned darker skin to solid black. Each photo ships as two WebP files, `name-900.webp` and `name-1800.webp` (quality about 72), used through `srcset` and `sizes` so phones load the 900 one. Do the same for any new photo. Raw colour photos still go through bw.py.
 - Parent photo consent for the December shoot: Josh confirmed 15 Dec 2026. Never name a child in alt text.
 
 ## Motion

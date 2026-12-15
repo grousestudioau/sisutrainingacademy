@@ -1,0 +1,33 @@
+/* Colour mock-ups (15 Dec 2026). Not linked from the live pages. --c2 is set per mock page. */
+:root { --grad: linear-gradient(100deg, var(--accent) 0%, var(--c2) 100%); }
+
+/* emphasis words and the big numbers pick up the gradient */
+.foil { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.ledger td { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ledger td small { -webkit-text-fill-color: var(--mute); }
+
+/* hero: a soft glow of both colours behind the results */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: -20% -10% auto auto; width: 60vw; height: 60vw; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c2) 38%, transparent), transparent 70%),
+              radial-gradient(closest-side at 30% 70%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%); filter: blur(20px); }
+.hero .wrap { position: relative; }
+
+/* planner bars and the booking rules */
+.planner .bar { background: var(--grad); }
+.accent-top { border-image: var(--grad) 1 !important; }
+.table .thead, .agenda { border-image: var(--grad) 1; }
+
+/* photos: duotone wash, black and white underneath */
+.band, .strip { position: relative; }
+.band::after, .strip::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color;
+  background: linear-gradient(120deg, var(--accent), var(--c2)); opacity: .55; }
+
+/* closing call to action becomes a colour band */
+.close { background: var(--grad); border-top: 0; }
+.close h2, .close p, .close .foil { color: #fff !important; -webkit-text-fill-color: #fff; background: none; }
+.close .btn { background: #0b0b0c; color: #fff; }
+.close .link { color: #fff; border-color: rgba(255,255,255,.6); }
+
+/* steps: numbers in the second colour */
+.steps .n { color: var(--c2); }

@@ -138,6 +138,8 @@ The `.foil*` class names stay so the markup doesn't churn, but `--foil` is now f
 
 **Never:** buttons, backgrounds or panels, whole headings or whole paragraphs, icons, card borders, animated shimmer, glow, or the header logo. Orange draws the eye to one thing; it never fills a surface.
 
+**Second colour: no (Josh, 15 Dec 2026).** An orange-to-red heat gradient and orange with cobalt blue were mocked on the homepage (branch `claude/colour-mocks`). Josh chose neither. Orange stays the only accent; interest comes from photos and shorter copy.
+
 *Historical:* the retired gold-foil rule (1 Oct 2026) made gold always a foil gradient, never flat, never animated. Kept as a record of the decision this replaced.
 
 ## Coming up

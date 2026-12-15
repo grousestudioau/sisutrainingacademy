@@ -83,7 +83,7 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 
 - **Ledger:** results table. Ironstrike numbers, hairline rows, the best result in foil. The hero of the homepage.
 - **Program table:** Program | Dates | Ages | Group | Price. Facts in white Helvetica. Stacks into blocks on phones.
-- **Entry:** the dictionary-style definition, with the SISU logo as the headword. Once per site, on the homepage.
+- **Entry:** the dictionary-style definition, with the SISU logo as the headword. Once per site, on About (moved off the homepage 15 Dec 2026).
 - **Button:** snow fill, ink text, square. Secondary is a text link with an arrow.
 
 ## Motion
@@ -143,6 +143,8 @@ The `.foil*` class names stay so the markup doesn't churn, but `--foil` is now f
 *Historical:* the retired gold-foil rule (1 Oct 2026) made gold always a foil gradient, never flat, never animated. Kept as a record of the decision this replaced.
 
 ## Coming up
+
+*Removed from the homepage 15 Dec 2026 (Josh: the site read too "tech"; sell sport, athletes and what parents need to know). The programs table carries the dates. Notes below kept for reference.*
 
 A season planner like a coach's wall chart, on the homepage under the hero.
 

@@ -282,3 +282,22 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
   .post-list a { grid-template-columns: minmax(0, 1fr); }
   .post-list time { grid-row: auto; padding-top: 0; }
 }
+
+/* boxes: options a parent chooses between (term passes, holiday weeks, basketball formats). Added 15 Dec 2026 (Josh). */
+.passes { gap: 12px; border-top: 0 !important; }
+.passes > div { background: var(--bg-2); padding: 28px !important; border-left: 0 !important; border-top: 2px solid var(--rule); }
+.passes.accent-top > div { border-top-color: var(--accent); }
+@media (max-width: 800px) { .passes > div + div { margin-top: 0 !important; border-top: 2px solid var(--rule) !important; } .passes.accent-top > div + div { border-top-color: var(--accent) !important; } }
+
+/* swipe rows: reviews and photos scroll sideways. Never prices or booking options. Added 15 Dec 2026 (Josh). */
+.swipe { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 2px) / 3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--mute) transparent; }
+.swipe > * { scroll-snap-align: start; display: block !important; }
+.swipe-hint { margin-top: 14px; }
+@media (max-width: 900px) { .swipe { grid-auto-columns: 60%; } }
+@media (max-width: 560px) {
+  .swipe { grid-auto-columns: 84%; }
+  .quotes.swipe figure { border-bottom: 0 !important; padding: 24px 20px 0 0 !important; }
+  .quotes.swipe figure + figure { border-left: 1px solid var(--line) !important; padding-left: 20px !important; }
+  .strip.swipe-ph { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .strip.swipe-ph img { display: block !important; scroll-snap-align: start; }
+}

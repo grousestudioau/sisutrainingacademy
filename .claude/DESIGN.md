@@ -86,6 +86,11 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 - **Entry:** the dictionary-style definition, with the SISU logo as the headword. Once per site, on About (moved off the homepage 15 Dec 2026).
 - **Button:** snow fill, ink text, square. Secondary is a text link with an arrow.
 
+## Boxes and swipe rows (15 Dec 2026, Josh: "Make both")
+
+- **Boxes:** the options a parent chooses between (term passes, sibling passes, holiday weeks, basketball formats and prices) sit in filled `--bg-2` boxes with a 2px top rule (orange on the booking block). Body copy, FAQs and facts never go in boxes.
+- **Swipe rows:** reviews (`.quotes.swipe`) scroll sideways at every width; the homepage photo strip (`.strip.swipe-ph`) swipes on phones. Prices and booking options never go in a swipe row, because most people don't swipe past the first card.
+
 ## Motion
 
 Fade up 16px, 0.8s, once. Nothing loops. No count-ups, shimmer, pulse or word-by-word headline animation. `prefers-reduced-motion` turns it off.

@@ -16,6 +16,20 @@
     if (line && at >= 0 && at <= 1) { p.style.setProperty('--at', at); line.hidden = false; }
   });
 
+  // Headings: Ironstrike caps are wide, so a long word (BLUEPRINT, BASKETBALL) can be wider than its column.
+  // Words never split; if one doesn't fit, scale that heading down until it does.
+  var heads = document.querySelectorAll('h1, h2');
+  function fit() {
+    heads.forEach(function (h) {
+      h.style.fontSize = '';
+      var w = h.clientWidth, sw = h.scrollWidth;
+      if (w && sw > w + 1) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * w / sw * 0.97) + 'px';
+    });
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+
   // Forms: <form data-endpoint="https://formspree.io/f/..."> followed by a .form-done block.
   document.querySelectorAll('form[data-endpoint]').forEach(function (form) {
     var btn = form.querySelector('button[type="submit"]');

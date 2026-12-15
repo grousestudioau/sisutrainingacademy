@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Source for assets/docs/sisu-severs-guide.pdf. Edit here, then run _tools/severs-guide.sh from the repo root. -->
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<title>The Sever’s Guide for Young Athletes | SISU Training Academy</title>
+<link rel="stylesheet" href="https://use.typekit.net/ccu5clg.css">
+<style>
+@font-face { font-family: 'Optician Sans'; src: url('../assets/brand/Optician-Sans.ttf'); }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0b0b0c; --bg-2: #161617; --fg: #fff; --text: #c8c8c5; --mute: #8a8a88; --line: #303031; --accent: #ff6633; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: var(--bg); color: var(--text); font: 11.5pt/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.page { position: relative; width: 210mm; height: 297mm; padding: 17mm 18mm 20mm; overflow: hidden; background: var(--bg); break-after: page; }
+.page:last-child { break-after: auto; }
+h1, h2, h3 { font-family: 'ironstrike', sans-serif; font-weight: 900; font-style: italic; font-synthesis: none; text-transform: uppercase; line-height: 1; letter-spacing: .01em; color: var(--fg); }
+h1 { font-size: 62pt; } h2 { font-size: 32pt; } h3 { font-size: 15pt; }
+.o { color: var(--accent); }
+.label { font-family: 'Optician Sans', sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5pt; line-height: 1.35; color: var(--mute); }
+strong { color: var(--fg); font-weight: 500; }
+a { color: var(--fg); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+h2 + p { margin-top: 5mm; } p + p { margin-top: 3mm; }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 3mm; font-size: 10pt; }
+.cover { padding: 0; }
+.cover .photo { position: absolute; inset: 0 0 auto; height: 168mm; background: linear-gradient(to bottom, rgba(11,11,12,.85), rgba(11,11,12,.55) 16%, rgba(11,11,12,0) 42%, rgba(11,11,12,0) 55%, #0b0b0c 100%), url('../assets/img/bw/sprint-1800.webp') 50% 30% / cover; }
+.cover img { position: absolute; left: 18mm; top: 16mm; width: 42mm; }
+.cover .txt { position: absolute; left: 18mm; right: 18mm; bottom: 20mm; }
+.cover .lead { margin-top: 7mm; font-size: 14pt; max-width: 145mm; }
+.cover .note { margin-top: 11mm; border-top: 1px solid var(--line); padding-top: 4mm; font-size: 10.5pt; }
+.facts { margin-top: 8mm; border-top: 2px solid var(--fg); }
+.facts div { display: grid; grid-template-columns: 46mm 1fr; padding: 3mm 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.facts dd { color: var(--fg); }
+.sec { margin-top: 14mm; }
+.ex { display: grid; grid-template-columns: 14mm 1fr; margin-top: 5mm; background: var(--bg-2); border-top: 2px solid var(--fg); padding: 4.5mm 5mm 4.5mm; break-inside: avoid; }
+.ex .n { font-family: 'ironstrike', sans-serif; font-weight: 900; font-style: italic; font-size: 24pt; line-height: 1; color: var(--fg); }
+.ex .t { margin-top: 1.2mm; }
+.ex dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 3mm 0; padding: 2.6mm 0; border: solid var(--line); border-width: 1px 0; }
+.ex dd { color: var(--fg); font-weight: 500; }
+ul { list-style: none; margin-top: 5mm; border-top: 2px solid var(--fg); }
+li { padding: 2.8mm 0; border-bottom: 1px solid var(--line); }
+.tip { margin-top: 6mm; border-left: 3px solid var(--accent); padding-left: 5mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 7mm; }
+.two > div { background: var(--bg-2); border-top: 2px solid var(--accent); padding: 5mm; }
+.two p { margin-top: 2.5mm; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="photo"></div>
+  <img src="../assets/brand/logo-full.png" alt="SISU Training Academy">
+  <div class="txt">
+    <h1>The <span class="o">Sever’s</span> guide</h1>
+    <p class="lead">A rehab plan for heel pain in young athletes: strengthening, stretching, rolling and managing training load.</p>
+    <p class="label" style="margin-top:5mm">Ages 8 to 14 · Basketball, running and field sports</p>
+    <p class="note">This guide is for educational purposes. See a healthcare professional for a diagnosis before starting any rehab program.</p>
+  </div>
+</section>
+
+<section class="page">
+  <h2>What is <span class="o">Sever’s?</span></h2>
+  <p>Sever’s disease (calcaneal apophysitis) is the most common cause of heel pain in young athletes. The name sounds worse than it is. It’s an overuse condition linked to growth, and it affects the growth plate in the heel bone.</p>
+  <p>During a growth spurt, the heel bone can grow faster than the Achilles tendon and calf muscles. That puts tension on the growth plate where the Achilles attaches to the heel, which causes inflammation, soreness and pain with activity.</p>
+  <dl class="facts">
+    <div><dt class="label">Who gets it</dt><dd>Athletes aged 8 to 14, during growth spurts</dd></div>
+    <div><dt class="label">Common sports</dt><dd>Basketball, soccer, running and AFL</dd></div>
+    <div><dt class="label">How long it lasts</dt><dd>3 months to 2 years, depending on growth rate, sport load and foot biomechanics</dd></div>
+    <div><dt class="label">Does it go away?</dt><dd>Yes. Athletes grow out of it, and consistent rehab shortens recovery.</dd></div>
+  </dl>
+  <div class="sec">
+    <h2>Training load</h2>
+    <ul>
+      <li>Reduce training volume if the pain is moderate to severe.</li>
+      <li>Consider shorter game time and fewer sessions.</li>
+      <li>Rest settles the symptoms. The condition resolves once growth catches up.</li>
+      <li>Playing through mild pain is fine. <strong>Stop if the pain is sharp.</strong></li>
+    </ul>
+  </div>
+  <div class="foot"><span>The Sever’s guide</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <h2>The rehab <span class="o">plan</span></h2>
+  <p>Work through the phases in order. Pain should reduce before you move to the next one.</p>
+  <dl class="facts" style="margin-top:6mm">
+    <div><dt class="label">Week 1</dt><dd>Isometric holds</dd></div>
+    <div><dt class="label">Week 2 onwards</dt><dd>Eccentric strengthening</dd></div>
+    <div><dt class="label">Every day</dt><dd>Stretching and rolling, in all phases</dd></div>
+  </dl>
+  <div class="sec">
+    <h2>Calf <span class="o">holds</span></h2>
+    <p>Isometric work keeps the tendon strong without aggravating the spot where it attaches. A little discomfort is okay. Sharp pain means stop.</p>
+    <div class="ex"><span class="n">1</span><div>
+      <h3>Straight-knee calf raise</h3><p class="t">Single leg. Works the gastrocnemius (upper calf).</p>
+      <dl><div><dt class="label">Sets</dt><dd>5 to 6</dd></div><div><dt class="label">Hold</dt><dd>30 to 45 sec</dd></div><div><dt class="label">Rest</dt><dd>60 sec</dd></div></dl>
+      <p>Rise onto your toes, lift the opposite foot and hold. Keep the knee straight the whole time.</p></div></div>
+    <div class="ex"><span class="n">2</span><div>
+      <h3>Bent-knee calf raise</h3><p class="t">Single leg. Works the soleus (lower calf).</p>
+      <dl><div><dt class="label">Sets</dt><dd>5 to 6</dd></div><div><dt class="label">Hold</dt><dd>30 to 45 sec</dd></div><div><dt class="label">Rest</dt><dd>60 sec</dd></div></dl>
+      <p>Same as above with the knee slightly bent, which moves the load into the soleus.</p></div></div>
+    <p class="tip"><strong>Coach’s tip.</strong> By the fifth set, athletes often feel less pain than when they started. It helps to tell them that if they’re hesitant at the beginning.</p>
+  </div>
+  <div class="foot"><span>The Sever’s guide</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <h2>Slow <span class="o">lowers</span></h2>
+  <p>Start these after one week of consistent holds. Lowering slowly under load builds tendon strength where the Achilles attaches.</p>
+  <div class="ex"><span class="n">3</span><div>
+    <h3>Eccentric calf lower</h3><p class="t">Works the Achilles attachment and both calf muscles.</p>
+    <dl><div><dt class="label">Sets</dt><dd>3</dd></div><div><dt class="label">Reps</dt><dd>10</dd></div><div><dt class="label">Tempo</dt><dd>3 sec lower</dd></div></dl>
+    <p>Rise up on two feet, lift one foot, then slowly lower the other heel to the ground.</p></div></div>
+  <div class="sec">
+    <h2>Daily <span class="o">stretches</span></h2>
+    <p>Lengthening the calf and Achilles reduces the tension on the growth plate. Do both stretches every day, in every phase.</p>
+    <div class="ex"><span class="n">4</span><div>
+      <h3>Straight-knee stretch</h3><p class="t">Off a step. Stretches the upper calf.</p>
+      <dl><div><dt class="label">Sets</dt><dd>3 each side</dd></div><div><dt class="label">Hold</dt><dd>45 to 60 sec</dd></div><div><dt class="label">How often</dt><dd>Daily</dd></div></dl>
+      <p>Put your forefoot on the edge of a step or a block of wood and let the heel drop. Keep the knee straight. You’ll feel it high in the calf.</p></div></div>
+    <div class="ex"><span class="n">5</span><div>
+      <h3>Bent-knee stretch</h3><p class="t">Off a step. Stretches the lower calf.</p>
+      <dl><div><dt class="label">Sets</dt><dd>3 each side</dd></div><div><dt class="label">Hold</dt><dd>45 to 60 sec</dd></div><div><dt class="label">How often</dt><dd>Daily</dd></div></dl>
+      <p>Same position with the knee bent. You’ll feel this one lower, closer to the heel.</p></div></div>
+  </div>
+  <div class="foot"><span>The Sever’s guide</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <h2>Daily <span class="o">rolling</span></h2>
+  <p>Rolling eases tension in the calf and Achilles and helps manage symptoms between sessions. Do it in the morning before activity, or in the evening before bed.</p>
+  <div class="ex"><span class="n">6</span><div>
+    <h3>Calf roll</h3><p class="t">With a foam roller.</p>
+    <dl><div><dt class="label">Time</dt><dd>5 min each leg</dd></div><div><dt class="label">Pressure</dt><dd>Moderate</dd></div><div><dt class="label">How often</dt><dd>Daily</dd></div></dl>
+    <p>Sit on the floor with the roller under your calf. Cross the other leg on top for extra pressure. Roll slowly from knee to ankle, and pause on tight spots for 20 to 30 seconds.</p></div></div>
+  <div class="ex"><span class="n">7</span><div>
+    <h3>Achilles roll</h3><p class="t">With a massage ball or tennis ball, which work better here than a roller.</p>
+    <dl><div><dt class="label">Time</dt><dd>5 min each leg</dd></div><div><dt class="label">Pressure</dt><dd>Light to moderate</dd></div><div><dt class="label">How often</dt><dd>Daily</dd></div></dl>
+    <p>Place the ball under the Achilles and rotate your foot slowly from side to side. <strong>Stay above the heel, and never roll on the painful spot.</strong> Mild discomfort is normal. Ease off if the pain is sharp.</p></div></div>
+  <div class="sec" style="margin-top:11mm">
+    <h2>Train with <span class="o">SISU</span></h2>
+    <p>Once the pain settles, the next step is building stronger calves and better single-leg strength. We run small-group strength programs during the school term and in the school holidays, for athletes aged 10 to 18. Every session is coached at Grouse Studio in Hawthorn East.</p>
+    <div class="two">
+      <div><h3>School term</h3><p>Coached once or twice a week.</p><p><a href="https://sisutrainingacademy.com/pages/in-term-sc">See the term program</a></p></div>
+      <div><h3>School holidays</h3><p>Five-day programs, with drop-ins.</p><p><a href="https://sisutrainingacademy.com/pages/holiday-program">See the holiday program</a></p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Questions? Call <a href="tel:0437693699">0437 693 699</a> or email <a href="mailto:sisutrainingacademy@gmail.com">sisutrainingacademy@gmail.com</a></span><span>5</span></div>
+</section>
+</body>
+</html>

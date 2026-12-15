@@ -215,10 +215,12 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .planner .now { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--foil); left: calc(var(--lw) + (100% - var(--lw)) * var(--at)); }
 .planner .now b { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font: 400 var(--fs-label)/1 var(--small); white-space: nowrap; padding-bottom: 6px; }
 .agenda { list-style: none; border-top: 2px solid var(--rule); }
-.agenda a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.4fr) auto; gap: 8px 28px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); transition: background .25s var(--ease); }
+.agenda a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.4fr) 9.5em; gap: 8px 28px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); transition: background .25s var(--ease); }
 .agenda a:hover { background: var(--bg-2); }
 .agenda .what { color: var(--text); }
 .agenda .what strong { margin-right: 10px; }
+.agenda .price { text-align: right; }
+@media (max-width: 760px) { .agenda .price { text-align: left; } }
 @media (max-width: 760px) { .planner { display: none; } .agenda a { grid-template-columns: minmax(0, 1fr); } }
 
 /* photos: black and white, high contrast. Contrast is baked in by _tools/bw.py; the filter only catches untreated files. */

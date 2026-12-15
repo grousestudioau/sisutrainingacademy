@@ -133,7 +133,7 @@ The `.foil*` class names stay so the markup doesn't churn, but `--foil` is now f
 - The large SISU logo in the definition section (home and About)
 - The rule beside Ben's quote
 - The "This week" line in the Coming up planner
-- Added 15 Dec 2026 (Josh: use the orange more, every page should have it): one fact a parent decides on per section, in `.foil` text or a `.foil-rule`. Term: sibling "10% off", the new-athlete test dates, the 25-session note. Holidays: the Test / Re-test markers in the day grid, "No extra cost". Blueprint: check-ins every 5 to 7 weeks, the $120 progression price. Contact: the 5.0 rating. 404: the number. Still never on buttons, backgrounds, headings or body text.
+- The top rule of the block where a parent picks and books (`.accent-top`): term passes, holiday prices, basketball prices, the Blueprint table, the contact details. One per page. Added 15 Dec 2026 after Josh said scattered orange words looked random: "put the orange highlight on words that make sense, or even just the horizontal lines. But it's still mainly black and white."
 
 **Never:** buttons, backgrounds or panels, headings, body text, icons, card borders, animated shimmer, glow, or the header logo. Orange draws the eye to one thing; it never fills a surface.
 

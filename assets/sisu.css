@@ -65,6 +65,9 @@ strong, .fact { color: var(--fg); font-weight: 500; }
   background: linear-gradient(var(--accent), var(--accent)) left bottom / 21% 15% no-repeat, var(--fg);
   -webkit-mask: url('brand/wordmark.png') left center / contain no-repeat; mask: url('brand/wordmark.png') left center / contain no-repeat; }
 .foil-rule { border-left: 3px solid; border-image: var(--foil) 1; }
+/* the one orange line on a program page: the top rule of the block where a parent picks and books */
+.accent-top { border-top-color: var(--accent) !important; }
+.table.accent-top .thead { border-bottom-color: var(--accent); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line); }
@@ -137,7 +140,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 /* page header for inner pages */
 .page-head { border-top: 0; padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 7vw, 90px); }
 .page-head .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 90px); align-items: end; }
-.page-head h1 { margin: 20px 0 28px; }
+.page-head h1 { margin: 20px 0 28px; font-size: clamp(38px, 5vw, 72px); overflow-wrap: normal; }
 .page-head .sub { font-size: var(--fs-lead); }
 .page-head .cta { margin-top: 36px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 900px) { .page-head .wrap { grid-template-columns: minmax(0, 1fr); } }

@@ -94,7 +94,7 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 ## Photos and the stripe (15 Dec 2026, Josh)
 
 - Every page carries photos: a full-width shot under the page head, and a second shot or a pair further down. Josh: "no reason why images cant be on every page".
-- One flat orange stripe per shot (`.shot`), set with `--y` so it never crosses a face. It multiplies into the print, so it shows on light areas and sinks into black. On dark photos use `.lift`. `.v` makes it upright, `.pair` runs one stripe across two photos. The stripe counts as one of the page's orange touches.
+- One thick diagonal orange band per shot (`.shot`), leaning like the shopfront paint, set with `--x` so it never crosses a face. It multiplies into the print, so it shows on light areas and sinks into black. On dark photos use `.lift`. `.pair` runs one band across two photos. The stripe counts as one of the page's orange touches.
 - The colour shot of the orange wall (Contact) is the only colour photo. It carries no stripe.
 - The December 2026 shoot (assets/img/bw/*.jpg with plain names, e.g. sprint.jpg) came already edited in black and white. Those are only resized, not run through `_tools/bw.py`: bw.py turned darker skin to solid black. Raw colour photos still go through bw.py.
 - Parent photo consent for the December shoot: Josh confirmed 15 Dec 2026. Never name a child in alt text.

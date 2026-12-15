@@ -290,14 +290,16 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 @media (max-width: 800px) { .passes > div + div { margin-top: 0 !important; border-top: 2px solid var(--rule) !important; } .passes.accent-top > div + div { border-top-color: var(--accent) !important; } }
 
 /* swipe rows: reviews and photos scroll sideways. Never prices or booking options. Added 15 Dec 2026 (Josh). */
-.swipe { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 2px) / 3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--mute) transparent; }
+.swipe { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 2px) / 3); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--mute) transparent; }
 .swipe > * { scroll-snap-align: start; display: block !important; }
+/* cards in a swipe row never fade in one by one: the ones off to the side sat 16px low, which let the row move up and down */
+.js .swipe > .reveal, .js .swipe-ph > .reveal { opacity: 1; transform: none; transition: none; }
 .swipe-hint { margin-top: 14px; }
 @media (max-width: 900px) { .swipe { grid-auto-columns: 60%; } }
 @media (max-width: 560px) {
   .swipe { grid-auto-columns: 84%; }
   .quotes.swipe figure { border-bottom: 0 !important; padding: 24px 20px 0 0 !important; }
   .quotes.swipe figure + figure { border-left: 1px solid var(--line) !important; padding-left: 20px !important; }
-  .strip.swipe-ph { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .strip.swipe-ph { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
   .strip.swipe-ph img { display: block !important; scroll-snap-align: start; }
 }

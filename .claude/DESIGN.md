@@ -134,8 +134,9 @@ The `.foil*` class names stay so the markup doesn't churn, but `--foil` is now f
 - The rule beside Ben's quote
 - The "This week" line in the Coming up planner
 - The top rule of the block where a parent picks and books (`.accent-top`): term passes, holiday prices, basketball prices, the Blueprint table, the contact details. One per page. Added 15 Dec 2026 after Josh said scattered orange words looked random: "put the orange highlight on words that make sense, or even just the horizontal lines. But it's still mainly black and white."
+- **Emphasis (Josh, 15 Dec 2026, replaces the 2 to 3 touch cap):** "Use it like a bold word, emphasis." Orange marks the one word in a heading that carries the point (Tested **twice**, **Five** days, Rated **5.0**) and the key phrase in a lead or line (**10 to 18**, **10% off**, **capped at 8**). Pick the word a parent would underline. One per heading at most, never a whole heading, never buttons, backgrounds or panels. The old site used its gold the same way.
 
-**Never:** buttons, backgrounds or panels, headings, body text, icons, card borders, animated shimmer, glow, or the header logo. Orange draws the eye to one thing; it never fills a surface.
+**Never:** buttons, backgrounds or panels, whole headings or whole paragraphs, icons, card borders, animated shimmer, glow, or the header logo. Orange draws the eye to one thing; it never fills a surface.
 
 *Historical:* the retired gold-foil rule (1 Oct 2026) made gold always a foil gradient, never flat, never animated. Kept as a record of the decision this replaced.
 

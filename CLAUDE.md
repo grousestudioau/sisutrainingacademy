@@ -102,8 +102,9 @@ so both of us produce the same thing.
   the root if it changes.
 - **Look:** SISU dark premium system (`.claude/DESIGN.md`). Ground `#0b0b0c`,
   pure white type for every fact a parent decides on, Grouse orange `#ff6633` as
-  the only accent (the thread linking the two sites), used sparingly, 2–3 touches
-  a page, never on buttons/backgrounds/headings. The `.foil*` class names remain
+  the only accent (the thread linking the two sites), used as emphasis like a bold
+  word: the key word in a heading or line (Josh, 15 Dec 2026). Never a whole
+  heading, never buttons or backgrounds. The `.foil*` class names remain
   but render flat orange, not gold, and nothing animates. Type: Ironstrike 900 italic caps (headings,
   big numbers) / Helvetica Neue (body) / Optician Sans (labels, uppercase). Square
   corners. Hairline rules, no other decoration. Motion: fade up 16px once, nothing

@@ -91,6 +91,14 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 - **Boxes:** the options a parent chooses between (term passes, sibling passes, holiday weeks, basketball formats and prices) sit in filled `--bg-2` boxes with a 2px top rule (orange on the booking block). Body copy, FAQs and facts never go in boxes.
 - **Swipe rows:** reviews (`.quotes.swipe`) scroll sideways at every width; the homepage photo strip (`.strip.swipe-ph`) swipes on phones. Prices and booking options never go in a swipe row, because most people don't swipe past the first card.
 
+## Photos and the stripe (15 Dec 2026, Josh)
+
+- Every page carries photos: a full-width shot under the page head, and a second shot or a pair further down. Josh: "no reason why images cant be on every page".
+- One flat orange stripe per shot (`.shot`), set with `--y` so it never crosses a face. It multiplies into the print, so it shows on light areas and sinks into black. On dark photos use `.lift`. `.v` makes it upright, `.pair` runs one stripe across two photos. The stripe counts as one of the page's orange touches.
+- The colour shot of the orange wall (Contact) is the only colour photo. It carries no stripe.
+- The December 2026 shoot (assets/img/bw/*.jpg with plain names, e.g. sprint.jpg) came already edited in black and white. Those are only resized, not run through `_tools/bw.py`: bw.py turned darker skin to solid black. Raw colour photos still go through bw.py.
+- Parent photo consent for the December shoot: Josh confirmed 15 Dec 2026. Never name a child in alt text.
+
 ## Motion
 
 Fade up 16px, 0.8s, once. Nothing loops. No count-ups, shimmer, pulse or word-by-word headline animation. `prefers-reduced-motion` turns it off.

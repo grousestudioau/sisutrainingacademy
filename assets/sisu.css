@@ -303,3 +303,18 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
   .strip.swipe-ph { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
   .strip.swipe-ph img { display: block !important; scroll-snap-align: start; }
 }
+
+/* shots: full-width photos with one flat orange stripe (Josh, 15 Dec: "an orange stripe across it with the opacity down").
+   The stripe multiplies into the photo, so it reads as ink on the print: orange over the whites, black stays black.
+   --y sets where the stripe sits; keep it off faces. .v turns it upright (--x). .pair runs one stripe across two photos.
+   .plain drops the stripe (the colour shot of the orange wall already has the orange). Nothing moves. */
+.shot { position: relative; padding: 0; border-top: 0; overflow: hidden; }
+.shot img { display: block; width: 100%; height: clamp(280px, 46vw, 600px); object-fit: cover; }
+.shot::after { content: ""; position: absolute; left: 0; right: 0; top: var(--y, 70%); height: clamp(16px, 2.6vw, 36px); background: var(--accent); mix-blend-mode: multiply; opacity: .85; pointer-events: none; }
+.shot.v::after { left: var(--x, 14%); right: auto; top: 0; bottom: 0; height: auto; width: clamp(16px, 2.6vw, 36px); }
+.shot.plain::after { content: none; }
+.shot.lift::after { mix-blend-mode: normal; opacity: .7; }   /* dark photos, where multiply would vanish into the black */
+.shot.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+.shot.pair img { height: clamp(260px, 38vw, 520px); }
+.shot.colour img { filter: none; }
+@media (max-width: 560px) { .shot.pair { grid-template-columns: minmax(0, 1fr); } .shot.pair img + img { display: none; } }

@@ -115,12 +115,11 @@ so both of us produce the same thing.
   `_explore/hallmark/`. Rolling that treatment onto the real pages
   (index/about/contact/blueprint/term) is waiting on Ben's updated current-site
   HTMLs to pull content from. Not started yet.
-- **Pending — redirects before the domain switch (Josh, 15 Dec 2026):**
-  sisutrainingacademy.com still points at the old Shopify site. Before it moves
-  here, the old addresses need redirects so links to them keep working:
-  `in-term-sc.html` → `term.html`, `holiday-program.html` → `holiday.html`,
-  `about-us.html` → `about.html`, `partners.html` → `about.html#partners`,
-  `sisu-blueprint-program.html` → `blueprint.html`, `registration-form.html` →
-  `contact.html`, plus the Shopify `/pages/…` paths. Pages has no server
-  redirects, so use stub pages (meta refresh + canonical), the way
-  `blogs/when-should-my-child-start-strength-training-sisu-training-academy.html` does.
+- **Redirects (added 16 Dec 2026):** the old Shopify addresses have stub pages
+  (meta refresh + canonical), since Pages has no server redirects: the six old
+  `.html` names in the root, plus `pages/`, `products/` and `collections/`. If a
+  page here is renamed, update the stubs that point at it. The tee and hoodie
+  stubs go to the homepage until Ben decides where merch is sold.
+- **Pending — the domain switch:** sisutrainingacademy.com still points at the
+  old Shopify site. At the switch, set the `CNAME` and change the `<base>` in
+  `404.html` to `/`.

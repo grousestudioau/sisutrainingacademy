@@ -120,6 +120,8 @@ so both of us produce the same thing.
   `.html` names in the root, plus `pages/`, `products/` and `collections/`. If a
   page here is renamed, update the stubs that point at it. The tee and hoodie
   stubs go to the homepage until Ben decides where merch is sold.
-- **Pending — the domain switch:** sisutrainingacademy.com still points at the
-  old Shopify site. At the switch, set the `CNAME` and change the `<base>` in
-  `404.html` to `/`.
+- **Domain (16 Dec 2026):** `CNAME` is set to sisutrainingacademy.com and the
+  `<base>` in `404.html` is `/`. The DNS is at GoDaddy: four A records on `@`
+  (185.199.108.153 to 185.199.111.153) and `www` as a CNAME to
+  `grousestudioau.github.io`. Once GitHub issues the certificate, tick Enforce
+  HTTPS in the repo's Pages settings (needs repo admin).

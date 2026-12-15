@@ -318,3 +318,24 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .shot.pair img { height: clamp(260px, 38vw, 520px); }
 .shot.colour img { filter: none; }
 @media (max-width: 560px) { .shot { --w: 16%; --lean: 12%; } .shot.pair { grid-template-columns: minmax(0, 1fr); } .shot.pair img + img { display: none; } }
+
+/* backgrounds: a photo behind a section, darkened by a gradient so the white type stays readable (Josh, 15 Dec: "use them as backgrounds, with gradients, small/big/hero").
+   The photo is a real <img class="bg-img"> as the section's first child. Desktop: the photo fills the section, dark on the text side, clear on the right.
+   Phones: the photo sits on top and fades into the page before the text starts. The diagonal band rides on the photo (--x); .noband drops it.
+   .panel puts a dark box behind facts or a ledger that sits over the photo. */
+.bg { position: relative; isolation: isolate; overflow: hidden; }
+.bg > .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -3; }
+.bg::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .9) 38%, rgb(11 11 12 / .35) 72%, rgb(11 11 12 / .15) 100%); }
+.bg::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); opacity: .8; pointer-events: none;
+  clip-path: polygon(calc(var(--x, 84%) + 9%) 0, calc(var(--x, 84%) + 19%) 0, calc(var(--x, 84%) + 1%) 100%, calc(var(--x, 84%) - 9%) 100%); }
+.bg.noband::after { content: none; }
+.panel { background: rgb(11 11 12 / .86); padding: 6px 24px 20px; }
+.close.bg::before { background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .88) 45%, rgb(11 11 12 / .45) 100%); }
+@media (max-width: 900px) {
+  .bg { padding-top: 58vw !important; }
+  .bg > .bg-img { height: 68vw; bottom: auto; object-position: var(--pos-m, var(--pos, 50% 40%)); }
+  .bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
+  .bg::after { bottom: auto; height: 58vw; clip-path: polygon(calc(var(--x, 84%) + 6%) 0, calc(var(--x, 84%) + 20%) 0, calc(var(--x, 84%) + 4%) 100%, calc(var(--x, 84%) - 10%) 100%); }
+  .close.bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
+  .panel { padding: 4px 16px 16px; }
+}

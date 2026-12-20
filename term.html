@@ -75,7 +75,7 @@
       <h1 class="reveal">Term <span class="foil">1</span></h1>
       <p class="sub reveal">Seven weeks of coached strength and conditioning for athletes aged 10 to 18, at Grouse Studio in Hawthorn East. Train <strong class="foil">once or twice a week</strong>. New athletes are tested before the term starts, and everyone is re-tested at the end.</p>
       <div class="cta reveal">
-        <a class="btn" href="#passes">Book a term pass</a>
+        <a class="btn" href="#register">Register now</a>
         <a class="link" href="#week">The week</a>
       </div>
     </div>
@@ -88,6 +88,202 @@
     </dl>
   </div>
 </section>
+
+<section id="register">
+  <style>
+    #register .reg-cards { display: grid; gap: 12px; margin-top: 40px; }
+    #register .reg-card { background: var(--bg-2); border-top: 2px solid var(--rule); padding: 28px; }
+    #register .reg-cardhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    #register .reg-lbl { display: block; font: 400 var(--fs-label)/1.2 var(--small); text-transform: uppercase; letter-spacing: .08em; color: var(--mute); margin: 28px 0 12px; }
+    #register .reg-hint { font-size: var(--fs-small); color: var(--mute); margin: -4px 0 12px; }
+    #register .reg-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    #register .reg-opt, #register .reg-chip { position: relative; cursor: pointer; margin: 0; }
+    #register .reg-opt input, #register .reg-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    #register .reg-opt span { display: block; height: 100%; border: 1px solid var(--mute); padding: 16px; color: var(--text); font-size: var(--fs-small); line-height: 1.4; }
+    #register .reg-opt b { display: block; font: 900 italic 1.75rem/1 var(--display); color: var(--fg); margin-top: 8px; text-transform: uppercase; }
+    #register .reg-opt s { display: block; color: var(--mute); font-size: var(--fs-small); margin-top: 6px; }
+    #register .reg-opt strong { display: block; color: var(--fg); font-weight: 500; }
+    #register .reg-opt input:checked + span { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); background: #1f1f20; }
+    #register .reg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    #register .reg-chip span { display: inline-block; border: 1px solid var(--mute); padding: 12px 16px; font-size: var(--fs-small); color: var(--fg); min-height: 44px; }
+    #register .reg-chip input:checked + span { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+    #register .reg-opt input:focus-visible + span, #register .reg-chip input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 3px; }
+    #register .reg-remove { background: none; border: 0; color: var(--mute); font-size: var(--fs-small); text-decoration: underline; cursor: pointer; }
+    #register .reg-add { width: 100%; text-align: left; background: none; border: 1px dashed var(--mute); color: var(--fg); padding: 20px 24px; margin-top: 12px; cursor: pointer; font: 500 var(--fs-small)/1.5 var(--body); }
+    #register .reg-add small { display: block; color: var(--mute); font-size: var(--fs-small); font-weight: 400; }
+    #register .reg-parent { margin-top: 40px; }
+    #register .reg-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--rule); padding-top: 20px; margin-top: 32px; }
+    #register .reg-total b { font: 900 italic 2rem/1 var(--display); color: var(--fg); }
+    #register .reg-pay { display: grid; gap: 12px; margin-top: 24px; max-width: 640px; }
+    #register .reg-pay .btn { display: flex; justify-content: space-between; gap: 16px; text-align: left; line-height: 1.4; }
+    @media (max-width: 640px) { #register .reg-opts { grid-template-columns: minmax(0, 1fr); } #register .reg-card { padding: 22px; } }
+  </style>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal"><span class="foil">Register</span> your athlete</h2>
+      <p class="reveal">Register each athlete, then book their term pass on the next screen. Registering more than one child? Add a sibling and each term pass is 10% off.</p>
+    </div>
+
+    <form id="reg-form" class="reveal" novalidate>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="reg-cards" id="reg-cards"></div>
+      <button type="button" class="reg-add" id="reg-add">+ Add sibling<small>Each term pass is 10% off when siblings train together. Up to 3 athletes.</small></button>
+
+      <div class="form reg-parent">
+        <p class="reg-lbl full" style="margin:0">Parent or guardian</p>
+        <div><label for="reg-pname">Name *</label><input id="reg-pname" type="text" autocomplete="name" required></div>
+        <div><label for="reg-phone">Phone *</label><input id="reg-phone" type="tel" autocomplete="tel" required></div>
+        <div class="full"><label for="reg-email">Email *</label><input id="reg-email" type="email" autocomplete="email" required></div>
+      </div>
+
+      <div class="reg-total"><span class="reg-lbl" style="margin:0">Total</span><b id="reg-total">$0</b></div>
+      <p class="form-error" id="reg-err" role="alert" style="margin-top:16px"></p>
+      <div class="cta" style="margin-top:24px">
+        <button type="submit" class="btn" id="reg-submit">Submit registration</button>
+      </div>
+      <p class="form note" style="display:block;margin-top:16px;color:var(--mute);font-size:var(--fs-small)">You book and pay for each term pass on the next screen. Everyone is re-tested Mon 22 or Tue 23 Mar.</p>
+    </form>
+
+    <div class="form-done" id="reg-done" hidden>
+      <h3>Registration received</h3>
+      <p>Now book a term pass for each athlete. Each button opens Hubfit.</p>
+      <div class="reg-pay" id="reg-pay"></div>
+      <p style="margin-top:20px;color:var(--mute);font-size:var(--fs-small)">Questions? Call 0437 693 699 or email sisutrainingacademy@gmail.com.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById('reg-form'); if (!form) return;
+  var MAX = 3, uid = 0;
+  var PASSES = [
+    { k: 'twice', name: 'Twice a week', days: 2, full: 629, sib: 566, det: '14 sessions', each: 45, fullLink: 'https://app.hubfit.com/plan/6b1f83e5f2fd0108b0a45e56', sibLink: 'https://app.hubfit.com/plan/6b1f83f6f2fd0108b0a46054' },
+    { k: 'once', name: 'Once a week', days: 1, full: 349, sib: 314, det: '7 sessions', each: 49, fullLink: 'https://app.hubfit.com/plan/6b1f83f13c343d08c6c95040', sibLink: 'https://app.hubfit.com/plan/6b1f83f93c343d08c6c950da' },
+    { k: 'drop', name: 'Drop-in', days: 1, full: 59, sib: 59, det: 'One session, no pass', each: 0, fullLink: 'https://app.hubfit.com/plan/6b1f83f43c343d08c6c95099', sibLink: 'https://app.hubfit.com/plan/6b1f83f43c343d08c6c95099' }
+  ];
+  var DAYS = [['Monday 4–5pm', 'Mon 4–5pm'], ['Tuesday 4–5pm', 'Tue 4–5pm'], ['Wednesday 4–5pm', 'Wed 4–5pm'], ['Thursday 4–5pm', 'Thu 4–5pm'], ['Sunday 11am–12pm', 'Sun 11am–12pm']];
+  var list = document.getElementById('reg-cards'), addBtn = document.getElementById('reg-add'), err = document.getElementById('reg-err'), btn = document.getElementById('reg-submit');
+
+  function cardHTML(u) {
+    var p = PASSES.map(function (x) { return '<label class="reg-opt"><input type="radio" name="' + u + '_pass" value="' + x.k + '"><span><strong>' + x.name + '</strong><s data-was="' + x.k + '"></s><b data-price="' + x.k + '"></b><em data-det="' + x.k + '" style="font-style:normal;display:block;margin-top:8px"></em></span></label>'; }).join('');
+    var d = DAYS.map(function (x) { return '<label class="reg-chip"><input type="checkbox" name="' + u + '_days" value="' + x[0] + '"><span>' + x[1] + '</span></label>'; }).join('');
+    return '<div class="reg-cardhead"><h3 data-num></h3><button type="button" class="reg-remove">Remove</button></div>' +
+      '<span class="reg-lbl">Term pass *</span><div class="reg-opts">' + p + '</div>' +
+      '<span class="reg-lbl">Session days *</span><p class="reg-hint" data-hint>Pick a term pass first. Max 8 athletes a session.</p><div class="reg-chips">' + d + '</div>' +
+      '<span class="reg-lbl">Athlete</span><div class="form">' +
+        '<div><label for="' + u + '_name">Athlete first and last name *</label><input id="' + u + '_name" type="text" data-f="name" required></div>' +
+        '<div><label for="' + u + '_age">Age *</label><input id="' + u + '_age" type="number" inputmode="numeric" min="8" max="19" data-f="age" required></div>' +
+        '<div><label for="' + u + '_sport">Main sport *</label><input id="' + u + '_sport" type="text" data-f="sport" required></div>' +
+        '<div><label for="' + u + '_school">School</label><input id="' + u + '_school" type="text" data-f="school"></div></div>' +
+      '<span class="reg-lbl">New or returning *</span><div class="reg-chips">' +
+        '<label class="reg-chip"><input type="radio" name="' + u + '_status" value="New to SISU"><span>New to SISU</span></label>' +
+        '<label class="reg-chip"><input type="radio" name="' + u + '_status" value="Returning"><span>Returning</span></label></div>' +
+      '<div data-test hidden><span class="reg-lbl">First test day *</span><div class="reg-chips">' +
+        '<label class="reg-chip"><input type="radio" name="' + u + '_test" value="Thu 28 Jan"><span>Thu 28 Jan</span></label>' +
+        '<label class="reg-chip"><input type="radio" name="' + u + '_test" value="Sun 31 Jan"><span>Sun 31 Jan</span></label></div></div>' +
+      '<div class="form" style="margin-top:24px"><div class="full"><label for="' + u + '_notes">Injuries or anything we should know</label><textarea id="' + u + '_notes" data-f="notes"></textarea></div></div>';
+  }
+  function cards() { return [].slice.call(list.querySelectorAll('.reg-card')); }
+  function passOf(c) { var r = c.querySelector('input[name$="_pass"]:checked'); if (!r) return null; for (var i = 0; i < PASSES.length; i++) if (PASSES[i].k === r.value) return PASSES[i]; return null; }
+
+  function addCard() {
+    if (cards().length >= MAX) return;
+    uid++; var c = document.createElement('div'); c.className = 'reg-card'; c.innerHTML = cardHTML('a' + uid);
+    list.appendChild(c);
+    c.querySelector('.reg-remove').addEventListener('click', function () { c.remove(); refresh(); });
+    refresh();
+    if (cards().length > 1) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function refresh() {
+    var cs = cards(), sib = cs.length > 1, total = 0;
+    cs.forEach(function (c, i) {
+      c.querySelector('[data-num]').textContent = 'Athlete ' + (i + 1);
+      c.querySelector('.reg-remove').hidden = i === 0;
+      PASSES.forEach(function (x) {
+        var discounted = sib && x.sib !== x.full;
+        c.querySelector('[data-price="' + x.k + '"]').textContent = '$' + (discounted ? x.sib : x.full);
+        c.querySelector('[data-was="' + x.k + '"]').textContent = discounted ? '$' + x.full : '';
+        c.querySelector('[data-det="' + x.k + '"]').textContent = x.det + (discounted ? ', sibling pass' : (x.each ? ', $' + x.each + ' a session' : ''));
+      });
+      var p = passOf(c), h = c.querySelector('[data-hint]');
+      if (p) { h.textContent = (p.k === 'drop' ? 'Pick the day you want to drop in.' : 'Pick ' + p.days + ' day' + (p.days > 1 ? 's' : '') + '.') + ' Max 8 athletes a session.'; total += sib ? p.sib : p.full; }
+      var st = c.querySelector('input[name$="_status"]:checked');
+      c.querySelector('[data-test]').hidden = !(st && st.value === 'New to SISU');
+    });
+    addBtn.hidden = cs.length >= MAX;
+    document.getElementById('reg-total').textContent = '$' + total;
+  }
+
+  function fail(msg, el) { err.textContent = msg; if (el) el.focus(); return false; }
+
+  function validate() {
+    err.textContent = '';
+    var cs = cards();
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i], n = 'Athlete ' + (i + 1) + ': ', p = passOf(c);
+      if (!p) return fail(n + 'choose a term pass.', c.querySelector('input[name$="_pass"]'));
+      if (c.querySelectorAll('input[name$="_days"]:checked').length !== p.days) return fail(n + 'pick ' + p.days + ' session day' + (p.days > 1 ? 's' : '') + '.', c.querySelector('input[name$="_days"]'));
+      var req = c.querySelectorAll('[required]');
+      for (var j = 0; j < req.length; j++) if (!req[j].value.trim() || !req[j].checkValidity()) return fail(n + 'fill in the athlete details.', req[j]);
+      var st = c.querySelector('input[name$="_status"]:checked');
+      if (!st) return fail(n + 'tell us if they are new or returning.', c.querySelector('input[name$="_status"]'));
+      if (st.value === 'New to SISU' && !c.querySelector('input[name$="_test"]:checked')) return fail(n + 'pick a first test day.', c.querySelector('input[name$="_test"]'));
+    }
+    var pf = ['reg-pname', 'reg-phone', 'reg-email'];
+    for (var k = 0; k < pf.length; k++) { var el = document.getElementById(pf[k]); if (!el.value.trim() || !el.checkValidity()) return fail('Fill in the parent or guardian details.', el); }
+    return true;
+  }
+
+  addBtn.addEventListener('click', addCard);
+  form.addEventListener('change', refresh);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var cs = cards(), sib = cs.length > 1, fd = new FormData(), pays = [];
+    fd.append('_subject', 'Term 1 2027 registration: ' + cs.length + ' athlete' + (cs.length > 1 ? 's' : ''));
+    fd.append('Parent Name', document.getElementById('reg-pname').value.trim());
+    fd.append('Phone', document.getElementById('reg-phone').value.trim());
+    fd.append('email', document.getElementById('reg-email').value.trim());
+    fd.append('Number of Athletes', cs.length);
+    fd.append('Sibling Pricing', sib ? 'Yes (10% off term passes)' : 'No');
+    cs.forEach(function (c, i) {
+      var n = 'Athlete ' + (i + 1) + ' - ', p = passOf(c), price = sib ? p.sib : p.full;
+      var st = c.querySelector('input[name$="_status"]:checked').value, t = c.querySelector('input[name$="_test"]:checked');
+      var name = c.querySelector('[data-f=name]').value.trim();
+      fd.append(n + 'Name', name);
+      fd.append(n + 'Age', c.querySelector('[data-f=age]').value.trim());
+      fd.append(n + 'Sport', c.querySelector('[data-f=sport]').value.trim());
+      fd.append(n + 'School', c.querySelector('[data-f=school]').value.trim());
+      fd.append(n + 'Term Pass', p.name + ' $' + price + (sib && p.sib !== p.full ? ' (sibling)' : ''));
+      fd.append(n + 'Days', [].map.call(c.querySelectorAll('input[name$="_days"]:checked'), function (x) { return x.value; }).join(', '));
+      fd.append(n + 'Status', st);
+      fd.append(n + 'Test Day', st === 'New to SISU' && t ? t.value : 'N/A (returning)');
+      fd.append(n + 'Notes', c.querySelector('[data-f=notes]').value.trim());
+      pays.push({ name: name.split(' ')[0], label: p.name, price: price, link: sib ? p.sibLink : p.fullLink });
+    });
+    fd.append('Total', '$' + pays.reduce(function (a, b) { return a + b.price; }, 0));
+    btn.disabled = true; btn.textContent = 'Sending';
+    fetch('https://formspree.io/f/meakrojw', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw 0;
+        var pl = document.getElementById('reg-pay'); pl.innerHTML = '';
+        pays.forEach(function (x) {
+          var a = document.createElement('a'); a.className = 'btn'; a.href = x.link; a.target = '_blank'; a.rel = 'noopener';
+          var l = document.createElement('span'); l.textContent = 'Book a term pass: ' + x.name + ', ' + x.label.toLowerCase();
+          var r2 = document.createElement('span'); r2.textContent = '$' + x.price;
+          a.appendChild(l); a.appendChild(r2); pl.appendChild(a);
+        });
+        form.hidden = true;
+        var d = document.getElementById('reg-done'); d.hidden = false;
+        d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(function () { err.textContent = 'That did not send. Try again, or call 0437 693 699.'; btn.disabled = false; btn.textContent = 'Submit registration'; });
+  });
+  addCard();
+})();
+</script>
 
 <section id="passes">
   <div class="wrap">

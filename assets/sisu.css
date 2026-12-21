@@ -329,6 +329,8 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .bg::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); opacity: .8; pointer-events: none;
   clip-path: polygon(calc(var(--x, 84%) + 9%) 0, calc(var(--x, 84%) + 19%) 0, calc(var(--x, 84%) + 1%) 100%, calc(var(--x, 84%) - 9%) 100%); }
 .bg.noband::after { content: none; }
+.bg > video.bg-img { opacity: 0; transition: opacity 1s ease; }
+.bg > video.bg-img.on { opacity: 1; }
 .panel { background: rgb(11 11 12 / .86); padding: 6px 24px 20px; }
 .close.bg::before { background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .88) 45%, rgb(11 11 12 / .45) 100%); }
 @media (max-width: 900px) {

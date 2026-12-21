@@ -102,7 +102,7 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 
 ## Motion
 
-Fade up 16px, 0.8s, once. Nothing loops. No count-ups, shimmer, pulse or word-by-word headline animation. `prefers-reduced-motion` turns it off.
+Fade up 16px, 0.8s, once. Nothing loops, except the homepage hero background video (muted, black and white, fades in over the sprint photo once playing; reduced motion keeps the photo; Josh, 21 Dec). No count-ups, shimmer, pulse or word-by-word headline animation. `prefers-reduced-motion` turns it off.
 
 ## Basketball
 

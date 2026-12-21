@@ -53,3 +53,14 @@
     });
   });
 })();
+
+// Background videos fade in over the photo underneath once they're playing.
+// Reduced-motion visitors keep the photo, and the video is removed so it never downloads.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video.bg-img').forEach(v => {
+    if (still) return v.remove();
+    const on = () => v.classList.add('on');
+    if (!v.paused && v.readyState > 2) on(); else v.addEventListener('playing', on, { once: true });
+  });
+})();

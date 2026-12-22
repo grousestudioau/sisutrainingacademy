@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pre-publish check for the SISU static site. Run from the repo root. Standard library only, reads files and changes nothing."""
 import re, subprocess, sys
+from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -12,6 +13,20 @@ fails, warns = [], []
 SECRET = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}'
                     r'|sk[-_](?:live|ant|proj)[-_][\w-]{16,}|xox[abpr]-[\w-]{10,}|AIza[\w-]{35}')
 PRIVATE = re.compile(r'(^|/)(\.env(\..+)?|id_rsa|id_ed25519|credentials\.json)$|\.(pem|key|csv|xlsx?|sql)$', re.I)
+
+MONTHS = {m: i for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split(), 1)}
+DATED = re.compile(r'\b(\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: (20\d\d))?\b', re.I)
+
+
+def past_dates(text, today):
+    """Dates that have gone. With no year written, take the one nearest today."""
+    out = []
+    for m in DATED.finditer(text):
+        years = [int(m[3])] if m[3] else [today.year - 1, today.year, today.year + 1]
+        try: d = min((date(y, MONTHS[m[2].lower()], int(m[1])) for y in years), key=lambda x: abs((x - today).days))
+        except ValueError: continue
+        if d < today and m[0] not in out: out.append(m[0])
+    return out
 
 
 class Page(HTMLParser):
@@ -93,7 +108,10 @@ def main():
         if pg.noalt: fails.append(f'{name}: {pg.noalt} image(s) with no alt attribute')
         text = ' '.join(pg.text)
         if '\u2014' in text and not name.startswith('blogs/'): warns.append(f'{name}: em dash in the copy')
-        if re.search(r'\[NEEDS|lorem ipsum|\bTODO\b', text, re.I): fails.append(f'{name}: placeholder text')
+        if re.search(r'\[NEEDS|lorem ipsum|\bTODO\b|\bTBC\b|to be confirmed', text, re.I): fails.append(f'{name}: placeholder or unconfirmed text')
+        if not name.startswith('blogs/'):
+            gone = past_dates(text, datetime.now().date())
+            if gone: warns.append(f'{name}: dates that have passed: ' + ', '.join(gone))
 
     sm = ROOT / 'sitemap.xml'
     if sm.exists():

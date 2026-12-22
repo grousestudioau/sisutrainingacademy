@@ -86,6 +86,23 @@ UI** → unslop, **pick a look** → ui-ux-pro-max. Don't run all three at a pro
 If you don't have one of these, install it before doing design/build work here,
 so both of us produce the same thing.
 
+### Our own skills (added 22 Dec 2026)
+
+These live in `.claude/skills/` and load with the repo, so there's nothing to
+install. Where one overlaps a tool above, use ours. They point to `VOICE.md` and
+`DESIGN.md` for the rules, so change a rule there and not in the skill.
+
+| Skill | For |
+|---|---|
+| `grouse-sisu-voice` | Public copy for either brand |
+| `sisu-page` | Building or changing pages here |
+| `design-philosophy` | New work with no brand system yet, and critiques |
+| `security-check` | Before installing a tool, adding a form or connecting a service |
+| `ship-site` | Checking and publishing, with a script for broken links and leaked keys |
+
+Install third-party tools from the exact repos listed above, never from a
+skills.sh search: fake copies of popular skills were found there in December 2026.
+
 ---
 
 ## This repo (SISU)

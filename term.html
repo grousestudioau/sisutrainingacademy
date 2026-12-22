@@ -187,13 +187,13 @@
   function cards() { return [].slice.call(list.querySelectorAll('.reg-card')); }
   function passOf(c) { var r = c.querySelector('input[name$="_pass"]:checked'); if (!r) return null; for (var i = 0; i < PASSES.length; i++) if (PASSES[i].k === r.value) return PASSES[i]; return null; }
 
-  function addCard() {
+  function addCard(stay) {
     if (cards().length >= MAX) return;
     uid++; var c = document.createElement('div'); c.className = 'reg-card'; c.innerHTML = cardHTML('a' + uid);
     list.appendChild(c);
     c.querySelector('.reg-remove').addEventListener('click', function () { c.remove(); refresh(); });
     refresh();
-    if (cards().length > 1) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (cards().length > 1 && stay !== true) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function refresh() {
@@ -237,6 +237,17 @@
   }
 
   addBtn.addEventListener('click', addCard);
+  // Pass buttons further down the page jump to this form with that pass chosen.
+  // Listens on the document because those buttons come after this script.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pass]'); if (!a) return;
+    var sib = a.hasAttribute('data-siblings');
+    if (sib && cards().length < 2) addCard(true);
+    (sib ? cards() : cards().slice(0, 1)).forEach(function (c) {
+      c.querySelector('input[name$="_pass"][value="' + a.dataset.pass + '"]').checked = true;
+    });
+    refresh();
+  });
   form.addEventListener('change', refresh);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -289,26 +300,26 @@
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Term passes</h2>
-      <p class="reveal">Pick how often your athlete trains. You book and pay through Hubfit.</p>
+      <p class="reveal">Pick how often your athlete trains. Register first, then book and pay through Hubfit.</p>
     </div>
     <div class="passes accent-top reveal">
       <div>
         <h3>Twice a week</h3>
         <p class="price">$629<small>$45 a session</small></p>
         <dl class="facts"><dt>Sessions</dt><dd>14 across the term</dd></dl>
-        <a class="btn" href="https://app.hubfit.com/plan/6b1f83e5f2fd0108b0a45e56" target="_blank" rel="noopener">Book twice a week</a>
+        <a class="btn" href="#register" data-pass="twice">Register for twice a week</a>
       </div>
       <div>
         <h3>Once a week</h3>
         <p class="price">$349<small>$49 a session</small></p>
         <dl class="facts"><dt>Sessions</dt><dd>7 across the term</dd></dl>
-        <a class="btn" href="https://app.hubfit.com/plan/6b1f83f13c343d08c6c95040" target="_blank" rel="noopener">Book once a week</a>
+        <a class="btn" href="#register" data-pass="once">Register for once a week</a>
       </div>
       <div>
         <h3>Drop-in</h3>
         <p class="price">$59<small>one session</small></p>
         <dl class="facts"><dt>Sessions</dt><dd>1, no pass needed</dd></dl>
-        <a class="btn" href="https://app.hubfit.com/plan/6b1f83f43c343d08c6c95099" target="_blank" rel="noopener">Book a drop-in</a>
+        <a class="btn" href="#register" data-pass="drop">Register for a drop-in</a>
       </div>
     </div>
   </div>
@@ -318,18 +329,18 @@
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Siblings</h2>
-      <p class="reveal">If your kids train together, each of them gets <strong class="foil">10% off</strong> their term pass. Book one sibling pass for each child.</p>
+      <p class="reveal">If your kids train together, each of them gets <strong class="foil">10% off</strong> their term pass. Register them together and each gets their own pass.</p>
     </div>
     <div class="passes two reveal">
       <div>
         <h3>Twice a week</h3>
         <p class="price">$566<small>Sibling pass, 14 sessions</small></p>
-        <a class="btn" href="https://app.hubfit.com/plan/6b1f83f6f2fd0108b0a46054" target="_blank" rel="noopener" style="margin-top: 28px">Book sibling, twice a week</a>
+        <a class="btn" href="#register" data-pass="twice" data-siblings style="margin-top: 28px">Register siblings, twice a week</a>
       </div>
       <div>
         <h3>Once a week</h3>
         <p class="price">$314<small>Sibling pass, 7 sessions</small></p>
-        <a class="btn" href="https://app.hubfit.com/plan/6b1f83f93c343d08c6c950da" target="_blank" rel="noopener" style="margin-top: 28px">Book sibling, once a week</a>
+        <a class="btn" href="#register" data-pass="once" data-siblings style="margin-top: 28px">Register siblings, once a week</a>
       </div>
     </div>
   </div>
@@ -365,7 +376,7 @@
       <p class="reveal">Vertical jump, broad jump and a 10 m sprint, measured at the start and again at the end.</p>
     </div>
     <ol class="ruled reveal">
-      <li><span class="n">01</span><div><strong>First test, new athletes</strong><p>Thu 28 Jan or Sun 31 Jan. You pick the day after you book.</p></div></li>
+      <li><span class="n">01</span><div><strong>First test, new athletes</strong><p>Thu 28 Jan or Sun 31 Jan. You pick the day when you register.</p></div></li>
       <li><span class="n">02</span><div><strong>Re-test, everyone</strong><p>Mon 22 Mar or Tue 23 Mar.</p></div></li>
     </ol>
   </div>
@@ -388,7 +399,7 @@
     <div class="faq reveal">
       <details><summary>Who is Term 1 for?</summary><div><p>Athletes aged 10 to 18 who play any sport. We train strength, power, speed and how athletes move, and that carries into every team sport. Loading is set for growing bodies.</p></div></details>
       <details><summary>Does my athlete need gym experience?</summary><div><p>No. New athletes are tested before the term starts, and we build the program from those numbers.</p></div></details>
-      <details><summary>How do I book?</summary><div><p>Book a term pass above through Hubfit. New athletes then pick a test day, Thu 28 Jan or Sun 31 Jan. The term starts Mon 1 Feb.</p></div></details>
+      <details><summary>How do I book?</summary><div><p>Fill in the registration form on this page, then book each term pass through Hubfit. New athletes pick a test day on the form, Thu 28 Jan or Sun 31 Jan. The term starts Mon 1 Feb.</p></div></details>
     </div>
   </div>
 </section>

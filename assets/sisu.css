@@ -39,6 +39,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; overflow-x: clip; }
+@media (max-width: 760px) { html { scroll-padding-top: 96px; } } /* the sticky header is taller on phones; keeps headings clear of it after a jump */
 body {
   background: var(--bg); color: var(--text);
   font-family: var(--body); font-size: var(--fs-body); line-height: 1.6;
@@ -215,6 +216,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .planner .split-mark { align-self: center; height: 34px; border-left: 2px solid var(--bg); border-right: 2px solid var(--bg); position: relative; z-index: 1; background: transparent; }
 .planner .tag { font-family: var(--small); font-size: var(--fs-label); color: var(--fg); white-space: nowrap; }
 .planner .tag.end { justify-self: end; }
+.planner .bar.done { opacity: .35; } .planner .tag.done { color: var(--mute); text-decoration: line-through; } /* finished */
 .planner .now { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--foil); left: calc(var(--lw) + (100% - var(--lw)) * var(--at)); }
 .planner .now b { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font: 400 var(--fs-label)/1 var(--small); white-space: nowrap; padding-bottom: 6px; }
 .agenda { list-style: none; border-top: 2px solid var(--rule); }

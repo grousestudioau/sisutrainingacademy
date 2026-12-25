@@ -21,32 +21,7 @@
 <link rel="icon" href="assets/brand/favicon.png">
 <link rel="stylesheet" href="assets/sisu.css">
 <style>
-.passes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
-.passes > div { padding: 28px 28px 0 0; display: flex; flex-direction: column; }
-.passes > div + div { border-left: 1px solid var(--line); padding-left: 28px; }
-.passes h3 { font-size: 30px; margin-bottom: 18px; }
-.passes .price { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 44px; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
-.passes .price small { display: block; margin-top: 12px; font-family: var(--small); font-style: normal; font-weight: 400; font-size: var(--fs-label); line-height: 1.35; color: var(--mute); }
-.passes.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 820px; }
 .note { font-size: var(--fs-lead); color: var(--fg); max-width: 40ch; }
-.passes .facts { margin: 22px 0 28px; }
-.passes .btn { margin-top: auto; align-self: flex-start; }
-
-.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
-.week > div { padding: 16px 12px 20px 0; min-height: 110px; }
-.week > div + div { border-left: 1px solid var(--line); padding-left: 12px; }
-.week .d { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); display: block; margin-bottom: 14px; }
-.week .s { display: block; color: var(--fg); font-size: var(--fs-small); line-height: 1.35; }
-.week .off { color: var(--mute); font-size: var(--fs-small); }
-
-@media (max-width: 800px) {
-  .passes { grid-template-columns: minmax(0, 1fr); }
-  .passes > div + div { border-left: 0; padding-left: 0; margin-top: 28px; border-top: 1px solid var(--line); }
-  .week { grid-template-columns: minmax(0, 1fr); }
-  .week > div { min-height: 0; display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .week > div + div { border-left: 0; padding-left: 0; }
-  .week .d { margin: 3px 0 0; }
-}
 </style>
 </head>
 <body>
@@ -73,17 +48,16 @@
   <div class="wrap">
     <div>
       <h1 class="reveal">Term <span class="foil">1</span></h1>
-      <p class="sub reveal">Seven weeks of coached strength and conditioning for athletes aged 10 to 18, at Grouse Studio in Hawthorn East. Train <strong class="foil">once or twice a week</strong>. New athletes are tested before the term starts, and everyone is re-tested at the end.</p>
+      <p class="sub reveal">Seven weeks of coached strength and conditioning for athletes aged 10 to 18. New athletes are tested before the term starts, and everyone is re-tested at the end.</p>
       <div class="cta reveal">
         <a class="btn" href="#register">Register now</a>
-        <a class="link" href="#week">The week</a>
       </div>
     </div>
     <dl class="facts reveal panel">
       <dt>Dates</dt><dd>Mon 1 Feb to Sun 21 Mar 2027</dd>
-      <dt>Sessions</dt><dd>7 or 14, once or twice a week</dd>
+      <dt>Times</dt><dd>Mon to Thu 4 to 5pm,<br>Sun 11am to 12pm</dd>
       <dt>Group</dt><dd>Max 8, boys and girls together</dd>
-      <dt>Price</dt><dd>From $349</dd>
+      <dt>Price</dt><dd>$629 twice a week<br>$349 once a week<br>$59 drop-in</dd>
       <dt>Where</dt><dd>Grouse Studio, Hawthorn East</dd>
     </dl>
   </div>
@@ -121,7 +95,7 @@
   <div class="wrap">
     <div class="head">
       <h2 class="reveal"><span class="foil">Register</span> your athlete</h2>
-      <p class="reveal">Register each athlete, then book their term pass on the next screen. Registering more than one child? Add a sibling and each term pass is 10% off.</p>
+      <p class="reveal">Register each athlete, then book and pay for their term pass on the next screen.</p>
     </div>
 
     <form id="reg-form" class="reveal" novalidate>
@@ -139,9 +113,8 @@
       <div class="reg-total"><span class="reg-lbl" style="margin:0">Total</span><b id="reg-total">$0</b></div>
       <p class="form-error" id="reg-err" role="alert" style="margin-top:16px"></p>
       <div class="cta" style="margin-top:24px">
-        <button type="submit" class="btn" id="reg-submit">Submit registration</button>
+        <button type="submit" class="btn" id="reg-submit">Send registration</button>
       </div>
-      <p class="form note" style="display:block;margin-top:16px;color:var(--mute);font-size:var(--fs-small)">You book and pay for each term pass on the next screen. Everyone is re-tested Mon 22 or Tue 23 Mar.</p>
     </form>
 
     <div class="form-done" id="reg-done" hidden>
@@ -170,8 +143,8 @@
     var d = DAYS.map(function (x) { return '<label class="reg-chip"><input type="checkbox" name="' + u + '_days" value="' + x[0] + '"><span>' + x[1] + '</span></label>'; }).join('');
     return '<div class="reg-cardhead"><h3 data-num></h3><button type="button" class="reg-remove">Remove</button></div>' +
       '<span class="reg-lbl">Term pass *</span><div class="reg-opts">' + p + '</div>' +
-      '<span class="reg-lbl">Session days *</span><p class="reg-hint" data-hint>Pick a term pass first. Max 8 athletes a session.</p><div class="reg-chips">' + d + '</div>' +
-      '<span class="reg-lbl">Athlete</span><div class="form">' +
+      '<span class="reg-lbl">Session days *</span><p class="reg-hint" data-hint>Pick a term pass first.</p><div class="reg-chips">' + d + '</div>' +
+      '<div class="form" style="margin-top:28px">' +
         '<div><label for="' + u + '_name">Athlete first and last name *</label><input id="' + u + '_name" type="text" data-f="name" required></div>' +
         '<div><label for="' + u + '_age">Age *</label><input id="' + u + '_age" type="number" inputmode="numeric" min="8" max="19" data-f="age" required></div>' +
         '<div><label for="' + u + '_sport">Main sport *</label><input id="' + u + '_sport" type="text" data-f="sport" required></div>' +
@@ -187,13 +160,13 @@
   function cards() { return [].slice.call(list.querySelectorAll('.reg-card')); }
   function passOf(c) { var r = c.querySelector('input[name$="_pass"]:checked'); if (!r) return null; for (var i = 0; i < PASSES.length; i++) if (PASSES[i].k === r.value) return PASSES[i]; return null; }
 
-  function addCard(stay) {
+  function addCard() {
     if (cards().length >= MAX) return;
     uid++; var c = document.createElement('div'); c.className = 'reg-card'; c.innerHTML = cardHTML('a' + uid);
     list.appendChild(c);
     c.querySelector('.reg-remove').addEventListener('click', function () { c.remove(); refresh(); });
     refresh();
-    if (cards().length > 1 && stay !== true) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (cards().length > 1) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function refresh() {
@@ -208,7 +181,7 @@
         c.querySelector('[data-det="' + x.k + '"]').textContent = x.det + (discounted ? ', sibling pass' : (x.each ? ', $' + x.each + ' a session' : ''));
       });
       var p = passOf(c), h = c.querySelector('[data-hint]');
-      if (p) { h.textContent = (p.k === 'drop' ? 'Pick the day you want to drop in.' : 'Pick ' + p.days + ' day' + (p.days > 1 ? 's' : '') + '.') + ' Max 8 athletes a session.'; total += sib ? p.sib : p.full; }
+      if (p) { h.textContent = (p.k === 'drop' ? 'Pick the day you want to drop in.' : 'Pick ' + p.days + ' day' + (p.days > 1 ? 's' : '') + '.'); total += sib ? p.sib : p.full; }
       var st = c.querySelector('input[name$="_status"]:checked');
       c.querySelector('[data-test]').hidden = !(st && st.value === 'New to SISU');
     });
@@ -237,17 +210,6 @@
   }
 
   addBtn.addEventListener('click', addCard);
-  // Pass buttons further down the page jump to this form with that pass chosen.
-  // Listens on the document because those buttons come after this script.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-pass]'); if (!a) return;
-    var sib = a.hasAttribute('data-siblings');
-    if (sib && cards().length < 2) addCard(true);
-    (sib ? cards() : cards().slice(0, 1)).forEach(function (c) {
-      c.querySelector('input[name$="_pass"][value="' + a.dataset.pass + '"]').checked = true;
-    });
-    refresh();
-  });
   form.addEventListener('change', refresh);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -290,95 +252,27 @@
         var d = document.getElementById('reg-done'); d.hidden = false;
         d.scrollIntoView({ behavior: 'smooth', block: 'start' });
       })
-      .catch(function () { err.textContent = 'That did not send. Try again, or call 0437 693 699.'; btn.disabled = false; btn.textContent = 'Submit registration'; });
+      .catch(function () { err.textContent = 'That did not send. Try again, or call 0437 693 699.'; btn.disabled = false; btn.textContent = 'Send registration'; });
   });
   addCard();
 })();
 </script>
-
-<section id="passes">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="reveal">Term passes</h2>
-      <p class="reveal">Pick how often your athlete trains. Register first, then book and pay through Hubfit.</p>
-    </div>
-    <div class="passes accent-top reveal">
-      <div>
-        <h3>Twice a week</h3>
-        <p class="price">$629<small>$45 a session</small></p>
-        <dl class="facts"><dt>Sessions</dt><dd>14 across the term</dd></dl>
-        <a class="btn" href="#register" data-pass="twice">Register for twice a week</a>
-      </div>
-      <div>
-        <h3>Once a week</h3>
-        <p class="price">$349<small>$49 a session</small></p>
-        <dl class="facts"><dt>Sessions</dt><dd>7 across the term</dd></dl>
-        <a class="btn" href="#register" data-pass="once">Register for once a week</a>
-      </div>
-      <div>
-        <h3>Drop-in</h3>
-        <p class="price">$59<small>one session</small></p>
-        <dl class="facts"><dt>Sessions</dt><dd>1, no pass needed</dd></dl>
-        <a class="btn" href="#register" data-pass="drop">Register for a drop-in</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <h2 class="reveal">Siblings</h2>
-      <p class="reveal">If your kids train together, each of them gets <strong class="foil">10% off</strong> their term pass. Register them together and each gets their own pass.</p>
-    </div>
-    <div class="passes two reveal">
-      <div>
-        <h3>Twice a week</h3>
-        <p class="price">$566<small>Sibling pass, 14 sessions</small></p>
-        <a class="btn" href="#register" data-pass="twice" data-siblings style="margin-top: 28px">Register siblings, twice a week</a>
-      </div>
-      <div>
-        <h3>Once a week</h3>
-        <p class="price">$314<small>Sibling pass, 7 sessions</small></p>
-        <a class="btn" href="#register" data-pass="once" data-siblings style="margin-top: 28px">Register siblings, once a week</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="shot pair" style="--x: 50%">
   <img class="photo" src="assets/img/bw/coaching-bands-1800.webp" srcset="assets/img/bw/coaching-bands-900.webp 900w, assets/img/bw/coaching-bands-1800.webp 1800w" sizes="(max-width: 560px) 100vw, 50vw" alt="A coach talking two athletes through a banded drill" style="object-position: 40% 40%" loading="lazy">
   <img class="photo" src="assets/img/bw/kettlebell-1800.webp" srcset="assets/img/bw/kettlebell-900.webp 900w, assets/img/bw/kettlebell-1800.webp 1800w" sizes="(max-width: 560px) 100vw, 50vw" alt="An athlete setting up a kettlebell lift" style="object-position: 50% 40%" loading="lazy">
 </section>
 
-<section id="week">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="reveal">The week</h2>
-      <p class="reveal">Every session is at Grouse Studio. Mixed groups, <strong class="foil">max 8</strong> athletes a session.</p>
-    </div>
-    <div class="week reveal">
-      <div><span class="d">Mon</span><span class="s">4 to 5pm</span></div>
-      <div><span class="d">Tue</span><span class="s">4 to 5pm</span></div>
-      <div><span class="d">Wed</span><span class="s">4 to 5pm</span></div>
-      <div><span class="d">Thu</span><span class="s">4 to 5pm</span></div>
-      <div><span class="d">Fri</span><span class="off">No sessions</span></div>
-      <div><span class="d">Sat</span><span class="off">No sessions</span></div>
-      <div><span class="d">Sun</span><span class="s">11am to 12pm</span></div>
-    </div>
-  </div>
-</section>
-
 <section class="split">
   <div class="wrap">
     <div class="head">
       <h2 class="reveal">Tested <span class="foil">twice</span></h2>
-      <p class="reveal">Vertical jump, broad jump and a 10 m sprint, measured at the start and again at the end.</p>
+      <p class="reveal">Vertical jump, broad jump and a 10&nbsp;m sprint.</p>
     </div>
-    <ol class="ruled reveal">
-      <li><span class="n">01</span><div><strong>First test, new athletes</strong><p>Thu 28 Jan or Sun 31 Jan. You pick the day when you register.</p></div></li>
-      <li><span class="n">02</span><div><strong>Re-test, everyone</strong><p>Mon 22 Mar or Tue 23 Mar.</p></div></li>
-    </ol>
+    <dl class="facts reveal">
+      <dt>First test</dt><dd>New athletes, Thu 28 Jan or Sun 31 Jan</dd>
+      <dt>Re-test</dt><dd>Everyone, Mon 22 Mar or Tue 23 Mar</dd>
+    </dl>
   </div>
 </section>
 
@@ -399,7 +293,6 @@
     <div class="faq reveal">
       <details><summary>Who is Term 1 for?</summary><div><p>Athletes aged 10 to 18 who play any sport. We train strength, power, speed and how athletes move, and that carries into every team sport. Loading is set for growing bodies.</p></div></details>
       <details><summary>Does my athlete need gym experience?</summary><div><p>No. New athletes are tested before the term starts, and we build the program from those numbers.</p></div></details>
-      <details><summary>How do I book?</summary><div><p>Fill in the registration form on this page, then book each term pass through Hubfit. New athletes pick a test day on the form, Thu 28 Jan or Sun 31 Jan. The term starts Mon 1 Feb.</p></div></details>
     </div>
   </div>
 </section>

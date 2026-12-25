@@ -343,7 +343,8 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 .bg.noband::after { content: none; }
 .bg > video.bg-img { opacity: 0; transition: opacity 1s ease; }
 .bg > video.bg-img.on { opacity: 1; }
-.panel { background: rgb(11 11 12 / .86); padding: 6px 24px 20px; }
+.panel { background: rgb(11 11 12 / .86); padding: 6px 24px; }
+.panel.facts dt:last-of-type, .panel.facts dd:last-of-type { border-bottom: 0; }
 .close.bg::before { background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .88) 45%, rgb(11 11 12 / .45) 100%); }
 @media (max-width: 900px) {
   .bg { padding-top: 58vw !important; }
@@ -351,5 +352,5 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
   .bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
   .bg::after { bottom: auto; height: 58vw; clip-path: polygon(calc(var(--x, 84%) + 6%) 0, calc(var(--x, 84%) + 20%) 0, calc(var(--x, 84%) + 4%) 100%, calc(var(--x, 84%) - 10%) 100%); }
   .close.bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
-  .panel { padding: 4px 16px 16px; }
+  .panel { padding: 4px 16px; }
 }

@@ -57,7 +57,7 @@
       <dt>Dates</dt><dd>Mon 1 Feb to Sun 21 Mar 2027</dd>
       <dt>Times</dt><dd>Mon to Thu 4 to 5pm,<br>Sun 11am to 12pm</dd>
       <dt>Group</dt><dd>Max 8, boys and girls together</dd>
-      <dt>Price</dt><dd>$629 for 14 sessions<br>$349 for 7 sessions<br>$59 for a drop-in</dd>
+      <dt>Price</dt><dd>$629 for 14 sessions<br>$349 for 7 sessions<br>$59 for a drop-in<br>10% off each pass for siblings</dd>
       <dt>Where</dt><dd>Grouse Studio, Hawthorn East</dd>
     </dl>
   </div>
@@ -107,9 +107,9 @@
 
       <div class="form reg-parent">
         <p class="reg-lbl full" style="margin:0">Parent or guardian</p>
-        <div><label for="reg-pname">Name *</label><input id="reg-pname" type="text" autocomplete="name" required></div>
-        <div><label for="reg-phone">Phone *</label><input id="reg-phone" type="tel" autocomplete="tel" required></div>
-        <div class="full"><label for="reg-email">Email *</label><input id="reg-email" type="email" autocomplete="email" required></div>
+        <div><label for="reg-pname">Name</label><input id="reg-pname" type="text" autocomplete="name" required></div>
+        <div><label for="reg-phone">Phone</label><input id="reg-phone" type="tel" autocomplete="tel" required></div>
+        <div class="full"><label for="reg-email">Email</label><input id="reg-email" type="email" autocomplete="email" required></div>
       </div>
 
       <div class="reg-total"><span class="reg-lbl" style="margin:0">Total</span><b id="reg-total">$0</b></div>
@@ -144,20 +144,20 @@
     var p = PASSES.map(function (x) { return '<label class="reg-opt"><input type="radio" name="' + u + '_pass" value="' + x.k + '"><span><strong>' + x.name + '</strong><s data-was="' + x.k + '"></s><b data-price="' + x.k + '"></b><em data-det="' + x.k + '" style="font-style:normal;display:block;margin-top:8px"></em></span></label>'; }).join('');
     var d = DAYS.map(function (x) { return '<label class="reg-chip"><input type="checkbox" name="' + u + '_days" value="' + x[0] + '"><span>' + x[1] + '</span></label>'; }).join('');
     return '<div class="reg-cardhead"><h3 data-num></h3><button type="button" class="reg-remove">Remove</button></div>' +
-      '<span class="reg-lbl">Term pass *</span><div class="reg-opts">' + p + '</div>' +
-      '<span class="reg-lbl">Session days *</span><p class="reg-hint" data-hint>Pick a term pass first.</p><div class="reg-chips">' + d + '</div>' +
+      '<span class="reg-lbl">Term pass</span><div class="reg-opts">' + p + '</div>' +
+      '<span class="reg-lbl">Session days</span><p class="reg-hint" data-hint>Pick a term pass first.</p><div class="reg-chips">' + d + '</div>' +
       '<div class="form" style="margin-top:28px">' +
-        '<div><label for="' + u + '_name">Athlete first and last name *</label><input id="' + u + '_name" type="text" data-f="name" required></div>' +
-        '<div><label for="' + u + '_age">Age *</label><input id="' + u + '_age" type="number" inputmode="numeric" min="8" max="19" data-f="age" required></div>' +
-        '<div><label for="' + u + '_sport">Main sport *</label><input id="' + u + '_sport" type="text" data-f="sport" required></div>' +
-        '<div><label for="' + u + '_school">School</label><input id="' + u + '_school" type="text" data-f="school"></div></div>' +
-      '<span class="reg-lbl">New or returning *</span><div class="reg-chips">' +
+        '<div><label for="' + u + '_name">Athlete first and last name</label><input id="' + u + '_name" type="text" data-f="name" required></div>' +
+        '<div><label for="' + u + '_age">Age</label><input id="' + u + '_age" type="number" inputmode="numeric" min="8" max="19" data-f="age" required></div>' +
+        '<div><label for="' + u + '_sport">Main sport</label><input id="' + u + '_sport" type="text" data-f="sport" required></div>' +
+        '<div><label for="' + u + '_school">School (optional)</label><input id="' + u + '_school" type="text" data-f="school"></div></div>' +
+      '<span class="reg-lbl">New or returning</span><div class="reg-chips">' +
         '<label class="reg-chip"><input type="radio" name="' + u + '_status" value="New to SISU"><span>New to SISU</span></label>' +
         '<label class="reg-chip"><input type="radio" name="' + u + '_status" value="Returning"><span>Returning</span></label></div>' +
-      '<div data-test hidden><span class="reg-lbl">First test day *</span><div class="reg-chips">' +
+      '<div data-test hidden><span class="reg-lbl">First test day</span><div class="reg-chips">' +
         '<label class="reg-chip"><input type="radio" name="' + u + '_test" value="Thu 28 Jan"><span>Thu 28 Jan</span></label>' +
         '<label class="reg-chip"><input type="radio" name="' + u + '_test" value="Sun 31 Jan"><span>Sun 31 Jan</span></label></div></div>' +
-      '<div class="form" style="margin-top:24px"><div class="full"><label for="' + u + '_notes">Injuries or anything we should know</label><textarea id="' + u + '_notes" data-f="notes"></textarea></div></div>';
+      '<div class="form" style="margin-top:24px"><div class="full"><label for="' + u + '_notes">Injuries or anything we should know (optional)</label><textarea id="' + u + '_notes" data-f="notes"></textarea></div></div>';
   }
   function cards() { return [].slice.call(list.querySelectorAll('.reg-card')); }
   function passOf(c) { var r = c.querySelector('input[name$="_pass"]:checked'); if (!r) return null; for (var i = 0; i < PASSES.length; i++) if (PASSES[i].k === r.value) return PASSES[i]; return null; }

@@ -36,7 +36,7 @@
 .creds { list-style: none; border-top: 2px solid var(--rule); }
 .creds li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
 .also { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
-.also img { aspect-ratio: 1; }
+.also img { aspect-ratio: 1; width: min(100%, 320px); }
 .also h2 { margin: 18px 0 28px; }
 .also p + p { margin-top: 14px; }
 .also .creds { margin-top: 20px; }
@@ -55,6 +55,7 @@
 @media (max-width: 900px) {
   .entry .wrap, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
   .also { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .also img { width: 160px; }
   .also h2 { margin-top: 0; }
   .clubs { grid-template-columns: minmax(0, 1fr); }
   .clubs > div + div { padding-left: 0; margin-top: 28px; border-top: 1px solid var(--line); }

@@ -277,11 +277,12 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 .post-list a::after { content: '→'; content: '→' / ''; position: absolute; top: 32px; right: 0; color: var(--mute); transition: transform .25s var(--ease), color .25s; } /* the same arrow as the program rows */
 .post-list a:hover::after { transform: translateX(4px); color: var(--fg); }
 .post-list time { grid-row: span 2; color: var(--mute); font-size: var(--fs-small); padding-top: 6px; }
-.post-list h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); max-width: 30ch; }
+.post-list h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); max-width: 30ch; padding-right: 32px; } /* room for the arrow */
 .post-list p { font-size: var(--fs-small); color: var(--text); }
 @media (max-width: 700px) {
   .post-list a { grid-template-columns: minmax(0, 1fr); }
   .post-list time { grid-row: auto; padding-top: 0; }
+  .post-list h2 { padding-right: 0; } /* the arrow sits beside the date here */
 }
 
 /* boxes: options a parent chooses between (basketball's session types and prices). Added 15 Dec 2026 (Josh). */

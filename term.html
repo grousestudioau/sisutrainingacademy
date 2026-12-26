@@ -67,6 +67,8 @@
   <style>
     #register .reg-cards { display: grid; gap: 12px; margin-top: 40px; }
     #register .reg-card { background: var(--bg-2); border-top: 2px solid var(--accent); padding: 28px; }
+    #register .reg-card, #reg-done { scroll-margin-top: 88px; } /* clear of the header when the page scrolls to them */
+    @media (max-width: 760px) { #register .reg-card, #reg-done { scroll-margin-top: 60px; } }
     #register .reg-cardhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
     #register .reg-lbl { display: block; font: 400 var(--fs-label)/1.2 var(--small); text-transform: uppercase; letter-spacing: .08em; color: var(--mute); margin: 28px 0 12px; }
     #register .reg-hint { font-size: var(--fs-small); color: var(--mute); margin: -4px 0 12px; }
@@ -82,7 +84,7 @@
     #register .reg-chip span { display: inline-block; border: 1px solid var(--mute); padding: 12px 16px; font-size: var(--fs-small); color: var(--fg); min-height: 44px; }
     #register .reg-chip input:checked + span { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
     #register .reg-opt input:focus-visible + span, #register .reg-chip input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 3px; }
-    #register .reg-remove { background: none; border: 0; color: var(--mute); font-size: var(--fs-small); text-decoration: underline; cursor: pointer; }
+    #register .reg-remove { background: none; border: 0; padding: 13px 0; margin: -13px 0; color: var(--mute); font-family: inherit; font-size: var(--fs-small); text-decoration: underline; cursor: pointer; }
     #register .reg-add { width: 100%; text-align: left; background: none; border: 1px dashed var(--mute); color: var(--fg); padding: 20px 24px; margin-top: 12px; cursor: pointer; font: 500 var(--fs-small)/1.5 var(--body); }
     #register .reg-add small { display: block; color: var(--text); font-size: var(--fs-small); font-weight: 400; }
     #register .reg-parent { margin-top: 40px; }

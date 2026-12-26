@@ -55,6 +55,9 @@ credential helper). Don't share tokens, and don't commit them.
 - **Build** → see *This repo* below for the stack and deploy.
 - **Design** → `.claude/DESIGN.md` is the system. The page is the source of
   truth; if the doc and the page disagree, the page wins and the doc is stale.
+- **What goes on a page** → `.claude/skills/ui-rules/SKILL.md`: what stays, what
+  comes off and what to check before shipping. It comes from the list Josh sent on
+  26 Dec 2026. The Grouse repo has the same file: change one, copy it to the other.
 - **Speak** → `.claude/VOICE.md` governs every public word. Hard bans: no em
   dashes, no antithesis / corrective negation, no rule of three, no negative
   parallelism, no performed enthusiasm. The repair when a line fails is
@@ -95,6 +98,7 @@ install. Where one overlaps a tool above, use ours. They point to `VOICE.md` and
 | Skill | For |
 |---|---|
 | `grouse-sisu-voice` | Public copy for either brand |
+| `ui-rules` | What goes on a page and what comes off it (added 26 Dec 2026) |
 | `sisu-page` | Building or changing pages here |
 | `design-philosophy` | New work with no brand system yet, and critiques |
 | `security-check` | Before installing a tool, adding a form or connecting a service |
@@ -108,9 +112,10 @@ skills.sh search: fake copies of popular skills were found there in December 202
 ## This repo (SISU)
 
 - **Stack:** plain static HTML on GitHub Pages — **no Jekyll, no build step**.
-  Pages: `index.html`, `term.html`, `blueprint.html`, `about.html`,
-  `contact.html`, `404.html`. Shared: `assets/sisu.css`, `assets/sisu.js`
-  (fade-ins and every `<form data-endpoint>` → `.form-done`). `sitemap.xml`,
+  Pages: `index.html`, `term.html`, `holiday.html`, `basketball.html`,
+  `blueprint.html`, `about.html`, `contact.html`, `404.html` and the articles in
+  `blogs/resources/`. Shared: `assets/sisu.css`, `assets/sisu.js` (fade-ins, the
+  header button, the review arrows and every `<form data-endpoint>` → `.form-done`). `sitemap.xml`,
   `robots.txt`, `llms.txt` in root. `_archive/` and `_explore/` are not published
   content — working/holding folders.
 - **Deploy:** push to `main`; Pages serves. Verify live as above. Domain target
@@ -121,7 +126,7 @@ skills.sh search: fake copies of popular skills were found there in December 202
   pure white type for every fact a parent decides on, Grouse orange `#ff6633` as
   the only accent (the thread linking the two sites), used as emphasis like a bold
   word: the key word in a heading or line (Josh, 15 Dec 2026). Never a whole
-  heading, never buttons or backgrounds. The `.foil*` class names remain
+  heading, never buttons or backgrounds. The class names `.foil` and `.foil-logo` remain
   but render flat orange, not gold, and nothing animates. Type: Ironstrike 900 italic caps (headings,
   big numbers) / Helvetica Neue (body) / Optician Sans (labels, uppercase). Square
   corners. Hairline rules, no other decoration. Motion: fade up 16px once, nothing

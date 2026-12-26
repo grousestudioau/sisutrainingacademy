@@ -21,7 +21,8 @@ This is an existing brand. Don't deal a new theme or bring in another skill's pa
 | Change | Also update |
 |---|---|
 | Program date, price or age | The program page, homepage programs table, homepage planner, `llms.txt`, `lastmod` in `sitemap.xml` |
-| Term pass price or Hubfit link | Both places in `term.html`: the `PASSES` list in the script and the pass boxes below it |
+| Term pass price | In `term.html`: the `PASSES` list in the script, the Price row in the facts at the top, the Add sibling line and the meta description. Then the homepage programs table and `llms.txt` |
+| Term pass Hubfit link | The `PASSES` list in the script in `term.html` |
 | Page added | Nav or footer if it belongs there, `sitemap.xml`, `llms.txt`, title, description, canonical, Open Graph tags |
 | Page renamed or removed | Redirect stubs in the root, `pages/`, `products/` and `collections/`, plus internal links |
 

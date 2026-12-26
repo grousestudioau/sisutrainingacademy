@@ -21,14 +21,11 @@
 <link rel="icon" href="assets/brand/favicon.png">
 <link rel="stylesheet" href="assets/sisu.css">
 <style>
-.tiers .row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); }
-.tiers .price { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 28px; font-variant-numeric: tabular-nums; }
-.tiers .go { justify-self: end; }
-.tiers .go .btn { padding: 12px 18px; font-size: var(--fs-small); }
-.tiers + .aside { margin-top: 24px; font-size: var(--fs-small); }
-@media (max-width: 800px) { .tiers .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tiers .go { justify-self: start; grid-column: 1 / -1; margin-top: 8px; } }
-.band { border-top: 0; padding: 0; }
-.band img { height: clamp(300px, 46vw, 560px); object-position: 50% 45%; }
+.tiers .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 72px; }
+.tiers .price { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 28px; }
+.tiers .arrow { position: static; justify-self: end; color: var(--fg); }
+.tiers + .aside { margin-top: 24px; }
+@media (max-width: 800px) { .tiers .row { grid-template-columns: minmax(0, 1fr) auto auto; } }
 </style>
 </head>
 <body>
@@ -62,10 +59,8 @@
       </div>
     </div>
     <dl class="facts reveal panel">
-      <dt>Format</dt><dd>1:1, trained at your own gym</dd>
-      <dt>Days</dt><dd>1, 2 or 3 a week</dd>
+      <dt>Format</dt><dd>1:1</dd>
       <dt>Price</dt><dd>From $220</dd>
-      <dt>Check-ins</dt><dd>Every 5 to 7 weeks</dd>
       <dt>Start</dt><dd>Any time</dd>
       <dt>First session</dt><dd>Grouse Studio, Hawthorn East</dd>
     </dl>
@@ -79,10 +74,10 @@
       <p class="reveal">Pick how many days a week you’ll train. The program has eight exercises for each day.</p>
     </div>
     <div class="table tiers accent-top reveal">
-      <div class="row thead"><span>Days a week</span><span>Exercises</span><span>Price</span><span></span></div>
-      <div class="row"><div><h3>One day</h3></div><span><span class="k">Exercises</span>8</span><span class="price"><span class="k">Price</span>$220</span><span class="go"><a class="btn" href="https://app.hubfit.com/plan/69965d0c69c85c8fc8679c96" target="_blank" rel="noopener">Start one day</a></span></div>
-      <div class="row"><div><h3>Two days</h3></div><span><span class="k">Exercises</span>16</span><span class="price"><span class="k">Price</span>$280</span><span class="go"><a class="btn" href="https://app.hubfit.com/plan/69965df92fddb308c67d971d" target="_blank" rel="noopener">Start two days</a></span></div>
-      <div class="row"><div><h3>Three days</h3></div><span><span class="k">Exercises</span>24</span><span class="price"><span class="k">Price</span>$340</span><span class="go"><a class="btn" href="https://app.hubfit.com/plan/69965ec39951d9208a7237f7" target="_blank" rel="noopener">Start three days</a></span></div>
+      <div class="row thead"><span>Days a week</span><span>Price</span><span></span></div>
+      <a class="row" href="https://app.hubfit.com/plan/69965d0c69c85c8fc8679c96" target="_blank" rel="noopener"><h3>One day</h3><span class="price">$220</span><span class="arrow">Start →</span></a>
+      <a class="row" href="https://app.hubfit.com/plan/69965df92fddb308c67d971d" target="_blank" rel="noopener"><h3>Two days</h3><span class="price">$280</span><span class="arrow">Start →</span></a>
+      <a class="row" href="https://app.hubfit.com/plan/69965ec39951d9208a7237f7" target="_blank" rel="noopener"><h3>Three days</h3><span class="price">$340</span><span class="arrow">Start →</span></a>
     </div>
     <p class="aside reveal">Each option starts with a foundation session. Progression sessions every 5 to 7 weeks are <strong>$120</strong>.</p>
   </div>
@@ -98,9 +93,9 @@
       <h2 class="reveal">How it works</h2>
     </div>
     <ol class="ruled reveal">
-      <li><span class="n">01</span><div><strong>Foundation session, 60 to 90 minutes</strong><p>We look at how you move, where you’re strong and where you’re not, and what your sport asks of you. You leave with your first program.</p></div></li>
-      <li><span class="n">02</span><div><strong>Train in the app</strong><p>Your program lives in the app, with a video for every exercise and your numbers tracked as you go.</p></div></li>
-      <li><span class="n">03</span><div><strong>Progression session every 5 to 7 weeks</strong><p>We check your form and how the training’s going, then update the program for the next block.</p></div></li>
+      <li><span class="n">1</span><div><strong>Foundation session, 60 to 90 minutes</strong><p>We look at how you move, where you’re strong and where you’re not, and what your sport asks of you. You leave with your first program.</p></div></li>
+      <li><span class="n">2</span><div><strong>Train in the app</strong><p>Your program lives in the app, with a video for every exercise and your numbers tracked as you go.</p></div></li>
+      <li><span class="n">3</span><div><strong>Progression session</strong><p>We check your form and how the training’s going, then update the program for the next block.</p></div></li>
     </ol>
   </div>
 </section>

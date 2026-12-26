@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add('js')</script>
-<title>About · SISU Training Academy</title>
+<title>About SISU Training Academy</title>
 <meta name="description" content="SISU is youth strength and conditioning in Hawthorn East, run out of Grouse Studio by Ben Plowman and Josh Chiodo.">
 <link rel="canonical" href="https://sisutrainingacademy.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SISU Training Academy">
-<meta property="og:title" content="About · SISU Training Academy">
+<meta property="og:title" content="About SISU Training Academy">
 <meta property="og:description" content="SISU is youth strength and conditioning in Hawthorn East, run out of Grouse Studio by Ben Plowman and Josh Chiodo.">
 <meta property="og:url" content="https://sisutrainingacademy.com/about.html">
 <meta property="og:image" content="https://sisutrainingacademy.com/assets/brand/og.jpg">
@@ -23,7 +23,7 @@
 <style>
 .entry .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); }
 .entry .word { width: min(100%, 440px); height: auto; }
-.entry .pos { margin-top: 20px; }
+.entry .pos { margin-top: 20px; font-size: var(--fs-small); color: var(--mute); }
 .entry .def { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--fg); }
 .entry .def + p, .entry p + p { margin-top: 20px; }
 
@@ -31,9 +31,8 @@
 .coach img { aspect-ratio: 4 / 5; }
 .coach h2 { margin: 18px 0 28px; }
 .coach p + p { margin-top: 16px; }
-.coach blockquote { margin: 40px 0; padding-left: 20px; border-left: 3px solid; border-image: var(--foil) 1; }
-.coach blockquote p { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--fg); }
-.coach blockquote cite { display: block; font-style: normal; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); margin-top: 8px; }
+.coach blockquote { margin: 40px 0; }
+.coach blockquote p { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--fg); text-wrap: balance; }
 .creds { list-style: none; border-top: 2px solid var(--rule); }
 .creds li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
 .also { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
@@ -44,11 +43,11 @@
 
 .clubs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 2px solid var(--rule); }
 .clubs > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 28px 28px 0 0; }
-.clubs > div + div { border-left: 1px solid var(--line); padding-left: 28px; }
+.clubs > div + div { padding-left: 28px; }
 .clubs img { width: 120px; height: 120px; object-fit: cover; }
 .clubs h3 { margin-bottom: 6px; }
-.clubs .label { display: block; margin-bottom: 12px; }
 .clubs p { font-size: var(--fs-body); }
+.clubs .role { font-size: var(--fs-small); color: var(--mute); margin-bottom: 12px; }
 .partner-form { margin-top: clamp(56px, 8vw, 96px); max-width: 720px; }
 .partner-form h3 { margin-bottom: 8px; }
 .partner-form > p { margin-bottom: 28px; }
@@ -59,7 +58,7 @@
   .also img { width: 160px; }
   .also h2 { margin-top: 0; }
   .clubs { grid-template-columns: minmax(0, 1fr); }
-  .clubs > div + div { border-left: 0; padding-left: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+  .clubs > div + div { padding-left: 0; margin-top: 28px; border-top: 1px solid var(--line); }
 }
 @media (max-width: 480px) { .clubs > div { grid-template-columns: 80px minmax(0, 1fr); } .clubs img { width: 80px; height: 80px; } }
 </style>
@@ -97,7 +96,7 @@
   <div class="wrap">
     <div class="reveal">
       <span class="word foil-logo" role="img" aria-label="SISU"></span>
-      <p class="pos label">/ˈsi.su/ (noun, Finnish)</p>
+      <p class="pos">/ˈsi.su/ (noun, Finnish)</p>
     </div>
     <div class="reveal">
       <p class="def">The will to keep going when it gets hard, without making a fuss about it.</p>
@@ -114,14 +113,12 @@
       <h2 class="reveal">Ben Plowman</h2>
       <p class="reveal">I’ve played basketball most of my life and I still coach it most weekends, at Hawthorn Magic in the VJBL and at Balwyn Blazers, where I’ve been head coach since 2017. SISU started on that sideline. I kept watching talented kids fade late in games, and more often than not the missing piece was strength and fitness.</p>
       <p class="reveal">I keep my coaching calm and methodical. I’ll spot what’s off in an athlete’s movement before they feel it, and I explain the why, to the kids and to their parents.</p>
-      <blockquote class="reveal"><p>Rep 8 is where SISU starts</p><cite>Ben</cite></blockquote>
+      <blockquote class="reveal"><p>“Rep 8 is where SISU starts”</p></blockquote>
       <ul class="creds reveal">
         <li>Founder, SISU</li>
         <li>Co-owner, Grouse Studio</li>
         <li>Bachelor of Exercise Science</li>
         <li>Certified personal trainer</li>
-        <li>Head coach, Hawthorn Magic VJBL</li>
-        <li>Head coach, Balwyn Blazers, since 2017</li>
       </ul>
     </div>
     <div class="also reveal">
@@ -154,8 +151,8 @@
       <p class="reveal">Ben coaches at both clubs, and players from each train with us during term alongside their club program.</p>
     </div>
     <div class="clubs reveal">
-      <div><img src="assets/img/club-hawthorn-magic.png" alt="Hawthorn Magic logo" loading="lazy"><div><h3>Hawthorn Magic</h3><span class="label">VJBL head coach, 2025 and 2026</span><p>We work with Magic players on the strength, speed and power that show up on court.</p></div></div>
-      <div><img src="assets/img/club-balwyn-blazers.png" alt="Balwyn Blazers logo" loading="lazy"><div><h3>Balwyn Blazers</h3><span class="label">Head coach since 2017 · Committee</span><p>Blazers players train with us to move faster, jump higher and last a full season.</p></div></div>
+      <div><img src="assets/img/club-hawthorn-magic.png" alt="Hawthorn Magic logo" loading="lazy"><div><h3>Hawthorn Magic</h3><p class="role">VJBL head coach, 2025 and 2026</p><p>We work with Magic players on the strength, speed and power that show up on court.</p></div></div>
+      <div><img src="assets/img/club-balwyn-blazers.png" alt="Balwyn Blazers logo" loading="lazy"><div><h3>Balwyn Blazers</h3><p class="role">Head coach since 2017, and on the committee</p><p>Blazers players train with us to move faster, jump higher and last a full season.</p></div></div>
     </div>
     <div class="partner-form">
       <h3 class="reveal">Partner with SISU</h3>
@@ -165,7 +162,7 @@
         <div><label for="p-email">Email</label><input id="p-email" type="email" name="email" autocomplete="email" required></div>
         <div class="full"><label for="p-msg">Message</label><textarea id="p-msg" name="message" required></textarea></div>
         <p class="form-error" hidden>That didn’t send. Try again, or email sisutrainingacademy@gmail.com.</p>
-        <div class="actions"><button class="btn" type="submit">Send</button></div>
+        <div class="actions"><button class="btn" type="submit">Send message</button></div>
       </form>
       <div class="form-done" hidden><h3>Message sent</h3><p>Thanks. We’ll get back to you.</p></div>
     </div>
@@ -181,7 +178,6 @@
       <details><summary>Is SISU OK for beginners?</summary><div><p>Yes. We coach athletes who are new to structured training and athletes who’ve done years of it. Testing in the first session tells us where each one should start.</p></div></details>
       <details><summary>How often should my child train?</summary><div><p>It depends on their age, their week and how much sport they already play. We’ll recommend a load that fits around school and the sport they already play, with their long-term development in mind.</p></div></details>
       <details><summary>What changes should I see?</summary><div><p>The tested numbers are the first thing: jump height, jump distance and sprint time. Parents also tell us about these:</p><ul><li>More confidence at training and in games</li><li>Better balance and body control</li><li>Better decisions under pressure</li><li>Fewer niggles and injuries</li><li>A healthier attitude to training</li></ul></div></details>
-      <details><summary>What does SISU mean?</summary><div><p>It’s a Finnish word for inner strength and determination: keeping going when things are hard, even when the odds look against you.</p></div></details>
     </div>
   </div>
 </section>

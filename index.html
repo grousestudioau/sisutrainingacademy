@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add('js')</script>
-<title>SISU Training Academy · Youth strength and conditioning, Hawthorn East</title>
+<title>SISU Training Academy, youth strength and conditioning in Hawthorn East</title>
 <meta name="description" content="Small-group strength and conditioning for athletes aged 10 to 18 in Hawthorn East. Every athlete is tested at the start and end of every program.">
 <link rel="canonical" href="https://sisutrainingacademy.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SISU Training Academy">
-<meta property="og:title" content="SISU Training Academy · Youth strength and conditioning, Hawthorn East">
+<meta property="og:title" content="SISU Training Academy, youth strength and conditioning in Hawthorn East">
 <meta property="og:description" content="Small-group strength and conditioning for athletes aged 10 to 18 in Hawthorn East. Every athlete is tested at the start and end of every program.">
 <meta property="og:url" content="https://sisutrainingacademy.com/">
 <meta property="og:image" content="https://sisutrainingacademy.com/assets/brand/og.jpg">
@@ -28,60 +28,30 @@
 .hero h1 { margin: 20px 0 28px; font-size: clamp(38px, 4.8vw, 64px); text-wrap: balance; }
 .hero .sub { font-size: var(--fs-lead); }
 .hero .cta { margin-top: 40px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
-.hero .foot { margin-top: 16px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
-
-.band { border-top: 0; padding: 0; }
-.band img { height: clamp(320px, 52vw, 640px); object-position: 50% 35%; }
 
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
 .steps li { list-style: none; padding: 26px 24px 0 0; }
 .steps li + li { border-left: 1px solid var(--line); padding-left: 24px; }
-.steps .n { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
-.steps h3 { margin: 36px 0 10px; font-size: 28px; }
+.steps h3 { margin-bottom: 10px; font-size: 28px; }
 .steps p { font-size: var(--fs-body); }
-
-.entry .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); }
-.entry .word { width: min(100%, 440px); height: auto; }
-.entry .pos { margin-top: 20px; }
-.entry .def { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--fg); }
-.entry .def + p { margin-top: 28px; }
 
 .coach .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
 .coach img { aspect-ratio: 4 / 5; }
 .coach h2 { margin: 18px 0 28px; }
 .coach p + p { margin-top: 16px; }
-.coach blockquote { margin: 40px 0; padding-left: 20px; border-left: 3px solid; border-image: var(--foil) 1; }
-.coach blockquote p { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--fg); }
-.coach blockquote cite { display: block; font-style: normal; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); margin-top: 8px; }
-.also { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
-.also img { aspect-ratio: 1; width: min(100%, 320px); }
-.also h2 { margin: 18px 0 28px; }
-.also p + p { margin-top: 14px; }
-.also .creds { margin-top: 20px; }
+.coach blockquote { margin: 40px 0; }
+.coach blockquote p { font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; color: var(--fg); text-wrap: balance; }
 .creds { list-style: none; border-top: 2px solid var(--rule); }
 .creds li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--fg); }
 
-.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
-.quotes figure { padding: 28px 28px 0 0; }
-.quotes figure + figure { border-left: 1px solid var(--line); padding-left: 28px; }
-.quotes blockquote { font-size: var(--fs-body); line-height: 1.65; color: var(--fg); }
-.quotes figcaption { margin-top: 20px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
-
 @media (max-width: 900px) {
-  .hero .wrap, .entry .wrap, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
-  .also { grid-column: 1; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .also img { width: 160px; }
-  .also h2 { margin-top: 0; }
-  .steps, .quotes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero .wrap, .coach .wrap { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
-  .quotes figure:nth-child(3) { display: none; }
 }
 @media (max-width: 560px) {
-  .steps, .quotes { grid-template-columns: minmax(0, 1fr); }
-  .steps li + li, .quotes figure + figure { border-left: 0; padding-left: 0; }
-  .steps h3 { margin-top: 16px; }
-  .quotes figure { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-  .quotes figure:nth-child(3) { display: block; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li + li { border-left: 0; padding-left: 0; }
 }
 </style>
 </head>
@@ -113,7 +83,7 @@
   <div class="wrap">
     <div>
       <h1 class="reveal"><span class="foil">Strength</span> for young athletes</h1>
-      <p class="sub reveal">We coach athletes aged <strong class="foil">10 to 18</strong> in small groups at Grouse Studio in Hawthorn East, and we test everyone when they start and again when they finish. <strong>You see both results.</strong></p>
+      <p class="sub reveal">We coach athletes aged <strong class="foil">10&nbsp;to&nbsp;18</strong> in small groups at Grouse Studio in Hawthorn East, and we test everyone when they start and again when they finish. <strong>You see both results.</strong></p>
       <div class="cta reveal">
         <a class="btn" href="contact.html">Book a 15-minute call</a>
         <a class="link" href="#programs">See programs</a>
@@ -121,7 +91,7 @@
     </div>
     <div class="reveal panel">
       <table class="ledger">
-        <caption class="label">Best results so far</caption>
+        <caption>Best results so far, from <span style="white-space: nowrap">five-day</span> holiday programs</caption>
         <thead><tr><th>Test</th><th>Top boy</th><th>Top girl</th></tr></thead>
         <tbody>
           <tr><th>Vertical jump</th><td>+21<small>cm</small></td><td>+3<small>cm</small></td></tr>
@@ -129,7 +99,6 @@
           <tr><th>10 m sprint</th><td>−0.12<small>s</small></td><td>−0.25<small>s</small></td></tr>
         </tbody>
       </table>
-      <p class="foot">Five-day holiday programs, tested on day one and day five</p>
     </div>
   </div>
 </section>
@@ -142,12 +111,12 @@
     <div class="planner reveal" aria-hidden="true" data-start="2026-12-14" data-weeks="15" style="--weeks: 15">
       <span class="m" style="grid-column: 2">Dec</span><span class="m" style="grid-column: 5">Jan</span><span class="m" style="grid-column: 9">Feb</span><span class="m" style="grid-column: 13">Mar</span>
       <span class="name" style="grid-row: 2">Holidays</span>
-      <span class="bar done" style="grid-row: 2; grid-column: 2 / 3"></span><span class="bar" style="grid-row: 2; grid-column: 6 / 8"></span>
-      <span class="tag done" style="grid-row: 3; grid-column: 2 / 5">14 to 18 Dec</span><span class="tag jan" style="grid-row: 3; grid-column: 6 / 9">17 to 21 Jan</span>
-      <span class="name t1" style="grid-row: 4">Term 1</span>
-      <span class="bar t1" style="grid-row: 4; grid-column: 8 / 17"></span>
-      <span class="split-mark t1" style="grid-row: 4; grid-column: 8"></span><span class="split-mark t1" style="grid-row: 4; grid-column: 16"></span>
-      <span class="tag t1t" style="grid-row: 5; grid-column: 8 / 11">Test</span><span class="tag end t1t" style="grid-row: 5; grid-column: 14 / 17">Re-test</span>
+      <span class="bar" style="grid-row: 2; grid-column: 6 / 8"></span>
+      <span class="tag" style="grid-row: 3; grid-column: 6 / 9">17 to 21 Jan</span>
+      <span class="name" style="grid-row: 4">Term 1</span>
+      <span class="bar" style="grid-row: 4; grid-column: 8 / 17"></span>
+      <span class="split-mark" style="grid-row: 4; grid-column: 8"></span><span class="split-mark" style="grid-row: 4; grid-column: 16"></span>
+      <span class="tag" style="grid-row: 5; grid-column: 8 / 11">Test</span><span class="tag end" style="grid-row: 5; grid-column: 14 / 17">Re-test</span>
       <i class="now" hidden><b class="foil">This week</b></i>
     </div>
   </div>
@@ -165,7 +134,7 @@
     <div class="table reveal">
       <div class="row thead"><span>Program</span><span>Dates</span><span>Ages</span><span>Group</span><span>Price</span><span></span></div>
       <a class="row" href="term.html">
-        <div><h3>Term 1</h3><p>Seven weeks of coached sessions, once or twice a week. Tested at the start and the end.</p></div>
+        <div><h3>Term 1</h3><p>Seven weeks of coached sessions, once or twice a week.</p></div>
         <span><span class="k">Dates</span>1 Feb to 21 Mar</span><span><span class="k">Ages</span>10 to 18</span><span><span class="k">Group</span>Max 8</span><span class="price"><span class="k">Price</span>From $349</span><span class="arrow">→</span>
       </a>
       <a class="row" href="holiday.html">
@@ -187,10 +156,10 @@
       <h2 class="reveal">How it works</h2>
     </div>
     <ol class="steps">
-      <li class="reveal"><span class="n">01</span><h3>Test</h3><p>Vertical jump, broad jump and a 10 m sprint in the first session.</p></li>
-      <li class="reveal"><span class="n">02</span><h3>Plan</h3><p>We write the program from those numbers and the sport your athlete plays.</p></li>
-      <li class="reveal"><span class="n">03</span><h3>Train</h3><p>Every session is coached. Technique first, then load.</p></li>
-      <li class="reveal"><span class="n">04</span><h3>Re-test</h3><p>Same three tests in the last session, and you get a written summary.</p></li>
+      <li class="reveal"><h3>Test</h3><p>Vertical jump, broad jump and a 10 m sprint in the first session.</p></li>
+      <li class="reveal"><h3>Plan</h3><p>We write the program from those numbers and the sport your athlete plays.</p></li>
+      <li class="reveal"><h3>Train</h3><p>Every session is coached. Technique first, then load.</p></li>
+      <li class="reveal"><h3>Re-test</h3><p>Same three tests in the last session, and you get a written summary.</p></li>
     </ol>
   </div>
 </section>
@@ -202,14 +171,13 @@
       <h2 class="reveal">Ben Plowman</h2>
       <p class="reveal">I’ve played basketball most of my life and I still coach it most weekends, at Hawthorn Magic in the VJBL and at Balwyn Blazers, where I’ve been head coach since 2017. SISU started on that sideline. I kept watching talented kids fade late in games, and more often than not the missing piece was strength and fitness.</p>
       <p class="reveal">I keep my coaching calm and methodical. I’ll spot what’s off in an athlete’s movement before they feel it, and I explain the why, to the kids and to their parents.</p>
-      <blockquote class="reveal"><p>Rep 8 is where SISU starts</p><cite>Ben</cite></blockquote>
+      <blockquote class="reveal"><p>“Rep 8 is where SISU starts”</p></blockquote>
       <ul class="creds reveal">
         <li>Founder, SISU</li>
         <li>Co-owner, Grouse Studio</li>
         <li>Bachelor of Exercise Science</li>
         <li>Certified personal trainer</li>
-        <li>Head coach, Hawthorn Magic VJBL</li>
-        <li>Head coach, Balwyn Blazers, since 2017</li>
+        <li>Head coach, Hawthorn Magic VJBL and Balwyn Blazers</li>
       </ul>
       <p class="reveal" style="margin-top: 24px"><a class="link" href="about.html">Meet both coaches</a></p>
     </div>
@@ -237,16 +205,15 @@
       <figure class="reveal"><blockquote>“In just one week, he learnt so much and improved all of his PBs. Coaching is motivating and he genuinely cares about every athlete.”</blockquote><figcaption>Parent<br>Holiday program</figcaption></figure>
       <figure class="reveal"><blockquote>“My daughter’s skills and confidence have developed. She genuinely looks forward to every session. Supportive, encouraging, and cares about each child’s progress.”</blockquote><figcaption>Diane<br>Basketball</figcaption></figure>
     </div>
-    <p class="label swipe-hint">Swipe for more reviews</p>
   </div>
 </section>
 
-<section class="close bg" style="--pos: 60% 50%; --x: 86%">
+<section class="close bg" style="--pos: 60% 50%">
   <img class="bg-img photo" src="assets/img/bw/gym-open-door-1800.webp" srcset="assets/img/bw/gym-open-door-900.webp 900w, assets/img/bw/gym-open-door-1800.webp 1800w" sizes="100vw" alt="" loading="lazy">
   <div class="wrap">
     <div>
       <h2 class="reveal">Start with a <span class="foil">call</span></h2>
-      <p class="reveal">Fifteen minutes on the phone. Tell us about your athlete and we’ll tell you where to start.</p>
+      <p class="reveal">Tell us about your athlete and we’ll tell you where to start.</p>
     </div>
     <div class="cta reveal">
       <a class="btn" href="contact.html">Book a call</a>

@@ -4,7 +4,6 @@
 /* Hallmark · waive 38ii · h1, h2, h3 set in Ironstrike 900 italic, the same cut as the SISU wordmark · the italic caps are the logo's voice, not a default */
 /* Hallmark · waive 7b · --fg is #ffffff on a #0b0b0c ground, the brand file's "pure white for what matters" · SISU is graded black and white like its photos */
 /* Hallmark · waive 49b · the footer Contact email wraps only at 320px and has no shorter form · parents tap it to email SISU, so it stays whole */
-/* Hallmark · dismissed 3 · the gold rule beside Ben's one quote is the foil mark, used once per page */
 /* Hallmark · copy: verbatim for blogs/resources articles (Ben's signed text, ported from Shopify); 19 reports there as notes. term.html select options keep their dashes: they are the values the form submits */
 /* Hallmark · reworded "Two clubs" to "Club partners", "Questions" to "Questions from parents" · 54 folded the eyebrow into the head. Curly apostrophes changed "who it's for" and "what's included" in type only */
 /* Hallmark · dropped "Ages 15+" eyebrow on blueprint.html · 54; the fact stays in the sub as "15 and over" */
@@ -22,7 +21,6 @@
   --rule: #ffffff;        /* heavy rule under table heads */
   --btn-bg: #ffffff; --btn-fg: #0b0b0c;
   --accent: #ff6633;      /* Grouse orange, the link between the two sites. One touch per section, never on buttons, headings or backgrounds. */
-  --foil: linear-gradient(var(--accent), var(--accent)); /* flat, as an image so .foil-rule's border-image still works */
   --display: 'ironstrike', system-ui, sans-serif;  /* Adobe Fonts kit ccu5clg, shared with Grouse */
   --small: 'Optician Sans', system-ui, sans-serif; /* labels only */
   --body: 'Helvetica Neue', HelveticaNeue, Helvetica, Arial, sans-serif;
@@ -54,18 +52,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 900; font-style: italic; 
 h1, h2 { text-wrap: balance; overflow-wrap: normal; min-width: 0; } /* never split a word; sisu.js shrinks a heading whose longest word is wider than its column */
 h1 { font-size: clamp(46px, 7vw, 100px); }
 h2 { font-size: clamp(34px, 4.6vw, 64px); }
-h3 { font-size: 1.5rem; }
+h3 { font-size: 1.5rem; text-wrap: balance; }
 p { max-width: 60ch; text-wrap: pretty; }
 strong, .fact { color: var(--fg); font-weight: 500; }
 .label { line-height: 1.35; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
-.mute { color: var(--mute); }
 .num, .price { font-variant-numeric: tabular-nums; }
 .foil { color: var(--accent) !important; }
 .foil-logo { display: block; aspect-ratio: 640 / 168;
   /* white wordmark, Grouse orange only on the swoosh under the first S: it is alone in the bottom-left 20% x 14% of wordmark.png (x 0-125, y 146-167 of 640 x 168) */
   background: linear-gradient(var(--accent), var(--accent)) left bottom / 21% 15% no-repeat, var(--fg);
   -webkit-mask: url('brand/wordmark.png') left center / contain no-repeat; mask: url('brand/wordmark.png') left center / contain no-repeat; }
-.foil-rule { border-left: 3px solid; border-image: var(--foil) 1; }
 /* the one orange line on a program page: the top rule of the block where a parent picks and books */
 .accent-top { border-top-color: var(--accent) !important; }
 .table.accent-top .thead { border-bottom-color: var(--accent); }
@@ -86,7 +82,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .btn:hover { opacity: .85; }
 .btn:active { opacity: .7; transform: translateY(1px); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
-.link { color: var(--fg); text-decoration: none; font-size: var(--fs-small); border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .25s; }
+.link { color: var(--fg); text-decoration: none; font-size: var(--fs-small); border-bottom: 1px solid var(--line); padding-bottom: 3px; white-space: nowrap; transition: border-color .25s; }
 .link:hover { border-color: var(--fg); }
 .link:active { opacity: .7; }
 
@@ -97,7 +93,10 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .site-head nav { display: flex; gap: 28px; margin-left: auto; }
 .site-head nav a { white-space: nowrap; text-decoration: none; font-size: var(--fs-small); color: var(--text); transition: color .2s; }
 .site-head nav a:hover, .site-head nav a[aria-current] { color: var(--fg); }
-.site-head .btn { padding: 14px 18px; font-size: var(--fs-small); }
+.site-head .btn { padding: 14px 18px; font-size: var(--fs-small); transition-property: opacity, transform, background-color, color; }
+/* an outline while the page head and its own button are on screen; sisu.js adds .past once they've gone. An inset shadow, so the size never changes */
+body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+@media (max-width: 830px) { .site-head .wrap { gap: 24px; } .site-head nav { gap: 18px; } } /* iPads upright: the logo keeps its shape and the button stays on one line */
 @media (max-width: 760px) {
   .site-head .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; gap: 12px 20px; }
   .site-head .btn { margin-left: auto; }
@@ -106,13 +105,14 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 
 /* ledger: the results table */
 .ledger { width: 100%; border-collapse: collapse; }
-.ledger caption { text-align: left; padding-bottom: 14px; }
+.ledger caption { text-align: left; padding-bottom: 18px; font-size: var(--fs-small); text-wrap: balance; }
 .ledger th { font-weight: 400; text-align: left; }
 .ledger thead th { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding: 0 0 12px; border-bottom: 2px solid var(--rule); }
-.ledger tbody th { font-size: var(--fs-body); color: var(--fg); padding: 18px 16px 18px 0; }
-.ledger td { font-family: var(--display); font-weight: 900; font-style: italic; font-size: clamp(26px, 2.8vw, 36px); line-height: 1; color: var(--fg); padding: 16px 0; white-space: nowrap; text-align: right; }
+.ledger tbody th { font-size: var(--fs-body); color: var(--fg); padding: 18px 0; }
+.ledger td, .ledger thead th + th { padding-left: clamp(12px, 1.3vw, 18px); }
+.ledger td { font-family: var(--display); font-weight: 900; font-style: italic; font-size: clamp(24px, 2.6vw, 34px); line-height: 1; color: var(--fg); padding-top: 16px; padding-bottom: 16px; white-space: nowrap; text-align: right; }
 .ledger td small { font-size: var(--fs-small); color: var(--mute); margin-left: 4px; }
-.ledger tbody tr { border-bottom: 1px solid var(--line); }
+.ledger tbody tr + tr { border-top: 1px solid var(--line); }
 .ledger thead th:not(:first-child) { text-align: right; }
 
 /* program table: the facts a parent scans for, in columns */
@@ -134,8 +134,10 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
   .table .thead { display: none; }
   .table .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 20px; }
   .table .row > div { grid-column: 1 / -1; margin-bottom: 10px; }
-  .table .arrow { display: none; }
-  .table .k { display: block; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
+  .table a.row { position: relative; }
+  .table a.row > div { padding-right: 36px; }
+  .table .arrow { position: absolute; top: 26px; right: 0; }
+  .table .k { display: block; font: 400 var(--fs-label)/1.5 var(--small); color: var(--mute); }
 }
 
 /* page header for inner pages */
@@ -150,12 +152,12 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 2px solid var(--rule); }
 .facts dt, .facts dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-right: 28px; display: flex; align-items: center; }
-.facts dd { color: var(--fg); font-size: var(--fs-body); min-width: 0; overflow-wrap: anywhere; }
+.facts dd { color: var(--fg); font-size: var(--fs-body); min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 @media (max-width: 480px) { .facts dt { padding-right: 16px; } }
 
 /* plain list with rules (what's included, who it's for) */
 .ruled { list-style: none; border-top: 2px solid var(--rule); }
-.ruled li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.ruled li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .ruled .n { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-top: 4px; }
 .ruled strong { display: block; margin-bottom: 2px; }
 .ruled p { font-size: var(--fs-body); }
@@ -185,6 +187,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
   font: 1.0625rem/1.4 var(--body); padding: 14px 16px; -webkit-appearance: none; appearance: none;
 }
 .form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+.form input[type="date"], .form input[type="checkbox"] { color-scheme: dark; } /* so an empty tick box looks empty, and the calendar button shows */
 .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--fg); }
 .form textarea { min-height: 120px; resize: vertical; }
 .form .actions { grid-column: 1 / -1; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
@@ -198,7 +201,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .close .wrap { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; }
 .close p { margin-top: 18px; }
 .close .cta { display: flex; gap: 28px; align-items: center; }
-.aside { margin-top: 28px; font-size: var(--fs-small); }
+.aside { margin-top: 28px; font-size: var(--fs-small); max-width: 90ch; }
 
 /* photo strip: two or three portrait shots side by side */
 .strip { padding: 0; border-top: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
@@ -206,27 +209,20 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .strip.two img { aspect-ratio: 1; }
 @media (max-width: 560px) { .strip { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .strip img:nth-child(3) { display: none; } }
 
-/* coming up: a season planner, one lane per program. The grid is decoration; the agenda list underneath carries the content. */
+/* coming up: a season planner, one lane per program. The grid is decoration; the programs table under it carries the content. */
 .planner { --lw: 140px; --weeks: 13; position: relative; display: grid; grid-template-columns: var(--lw) repeat(var(--weeks), minmax(0, 1fr)); row-gap: 10px; padding-top: 4px; margin-bottom: 36px; }
 .planner::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--lw); right: 0; pointer-events: none;
   background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / var(--weeks))); border-right: 1px solid var(--line); }
-.planner .m { grid-row: 1; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-left: 8px; }
+.planner .m, .planner .tag { position: relative; z-index: 1; justify-self: start; background: var(--bg); font-family: var(--small); font-size: var(--fs-label); white-space: nowrap; } /* the grid and the "this week" line pass behind the words */
+.planner .m { grid-row: 1; color: var(--mute); margin-left: 8px; }
 .planner .name { grid-column: 1; align-self: center; color: var(--fg); font-weight: 500; }
 .planner .bar { height: 34px; background: var(--fg); align-self: center; position: relative; }
 .planner .split-mark { align-self: center; height: 34px; border-left: 2px solid var(--bg); border-right: 2px solid var(--bg); position: relative; z-index: 1; background: transparent; }
-.planner .tag { font-family: var(--small); font-size: var(--fs-label); color: var(--fg); white-space: nowrap; }
+.planner .tag { color: var(--fg); }
 .planner .tag.end { justify-self: end; }
-.planner .bar.done { opacity: .35; } .planner .tag.done { color: var(--mute); text-decoration: line-through; } /* finished */
-.planner .now { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--foil); left: calc(var(--lw) + (100% - var(--lw)) * var(--at)); }
-.planner .now b { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font: 400 var(--fs-label)/1 var(--small); white-space: nowrap; padding-bottom: 6px; }
-.agenda { list-style: none; border-top: 2px solid var(--rule); }
-.agenda a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.4fr) 9.5em; gap: 8px 28px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); transition: background .25s var(--ease); }
-.agenda a:hover { background: var(--bg-2); }
-.agenda .what { color: var(--text); }
-.agenda .what strong { margin-right: 10px; }
-.agenda .price { text-align: right; }
-@media (max-width: 760px) { .agenda .price { text-align: left; } }
-@media (max-width: 760px) { .planner { --lw: 72px; row-gap: 8px; } .planner .name { font-size: var(--fs-small); } .planner .bar, .planner .split-mark { height: 26px; } .planner .tag { font-size: 14px; } .planner .tag.jan { grid-row: 4 !important; } .planner .t1 { grid-row: 5 !important; } .planner .t1t { grid-row: 6 !important; } .agenda a { grid-template-columns: minmax(0, 1fr); } }
+.planner .now { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--accent); left: calc(var(--lw) + (100% - var(--lw)) * var(--at)); }
+.planner .now b { position: absolute; bottom: 100%; left: 0; transform: translateX(calc(-50% - max(0, var(--at) * 6.67 - 5.67) * 50%)); font: 400 var(--fs-label)/1 var(--small); white-space: nowrap; padding-bottom: 6px; } /* in the last fortnight it slides left, or a phone cuts it */
+@media (max-width: 760px) { .planner { --lw: 72px; row-gap: 8px; margin-top: 52px; } .planner .name { font-size: var(--fs-small); } .planner .bar, .planner .split-mark { height: 26px; } .planner .tag { font-size: 14px; } }
 
 /* photos: black and white, high contrast. Contrast is baked in by _tools/bw.py; the filter only catches untreated files. */
 .photo { filter: grayscale(1); object-fit: cover; width: 100%; }
@@ -238,13 +234,13 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .site-foot ul { list-style: none; display: grid; gap: 8px; align-content: start; }
 .site-foot a { text-decoration: none; }
 .site-foot a:hover { color: var(--fg); }
-.site-foot .fine { margin-top: 56px; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
+.site-foot .fine { margin-top: 56px; color: var(--mute); }
 
 /* motion: one fade, once. Hidden only once the head script has added .js, so the page reads with scripting off. */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .swipe { scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -269,9 +265,10 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .prose li + li { margin-top: .4em; }
 .prose blockquote { font-size: var(--fs-lead); line-height: 1.45; color: var(--fg); padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
-.prose .resource { margin-top: 2.4em; padding: clamp(24px, 3vw, 36px); background: var(--bg-2); border: 1px solid var(--line); }
+.prose .resource { margin-top: 2.4em; padding: clamp(24px, 3vw, 36px); background: var(--bg-2); }
 .prose .resource h3 { margin: 0 0 12px; }
 .prose .resource p + p { margin-top: 20px; }
+.prose .resource .btn { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); } /* "Book a call" below it is the filled one */
 .prose .resource ol { margin-top: 16px; }
 .prose .resource ol + p { margin-top: 16px; }
 .post .back { margin: clamp(40px, 5vw, 56px) 0 clamp(56px, 8vw, 96px); }
@@ -286,34 +283,58 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 }
 .post-list { padding-top: 0; border-top: 0; }
 .post-list ol { list-style: none; border-top: 2px solid var(--rule); }
-.post-list a { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 10px 40px; padding: 32px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); transition: background .25s var(--ease); }
+.post-list a { position: relative; display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 10px 40px; padding: 32px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); transition: background .25s var(--ease); }
 .post-list a:hover { background: var(--bg-2); }
 .post-list a:active { opacity: .8; }
+.post-list a::after { content: '→'; content: '→' / ''; position: absolute; top: 32px; right: 0; color: var(--mute); transition: transform .25s var(--ease), color .25s; } /* the same arrow as the program rows */
+.post-list a:hover::after { transform: translateX(4px); color: var(--fg); }
 .post-list time { grid-row: span 2; color: var(--mute); font-size: var(--fs-small); padding-top: 6px; }
-.post-list h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); max-width: 30ch; }
+.post-list h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); max-width: 30ch; padding-right: 32px; } /* room for the arrow */
 .post-list p { font-size: var(--fs-small); color: var(--text); }
 @media (max-width: 700px) {
   .post-list a { grid-template-columns: minmax(0, 1fr); }
   .post-list time { grid-row: auto; padding-top: 0; }
+  .post-list h2 { padding-right: 0; } /* the arrow sits beside the date here */
 }
 
-/* boxes: options a parent chooses between (term passes, holiday weeks, basketball formats). Added 15 Dec 2026 (Josh). */
-.passes { gap: 12px; border-top: 0 !important; }
-.passes > div { background: var(--bg-2); padding: 28px !important; border-left: 0 !important; border-top: 2px solid var(--rule); }
+/* boxes: options a parent chooses between (basketball's session types and prices). Added 15 Dec 2026 (Josh). */
+.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.passes > div { display: flex; flex-direction: column; background: var(--bg-2); padding: 28px; border-top: 2px solid var(--rule); }
 .passes.accent-top > div { border-top-color: var(--accent); }
-@media (max-width: 800px) { .passes > div + div { margin-top: 0 !important; border-top: 2px solid var(--rule) !important; } .passes.accent-top > div + div { border-top-color: var(--accent) !important; } }
+.passes h3 { font-size: 30px; margin-bottom: 18px; }
+.passes > div > p { font-size: var(--fs-body); }
+.passes .price { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 44px; line-height: 1; color: var(--fg); }
+.passes .price small { display: block; margin-top: 12px; font-family: var(--body); font-style: normal; font-weight: 400; font-size: var(--fs-small); line-height: 1.5; color: var(--mute); }
+.passes .facts { margin-top: 22px; border-top: 0; }
+@media (max-width: 800px) { .passes { grid-template-columns: minmax(0, 1fr); } }
 
-/* swipe rows: reviews and photos scroll sideways. Never prices or booking options. Added 15 Dec 2026 (Josh). */
-.swipe { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100% - 2px) / 3); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--mute) transparent; }
-.swipe > * { scroll-snap-align: start; display: block !important; }
+/* reviews */
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
+.quotes figure { padding: 28px 28px 0 0; }
+.quotes figure + figure { border-left: 1px solid var(--line); padding-left: 28px; }
+.quotes blockquote { font-size: var(--fs-body); line-height: 1.65; color: var(--fg); }
+.quotes figcaption { margin-top: 20px; font-size: var(--fs-small); color: var(--mute); }
+@media (max-width: 800px) {
+  .quotes { grid-template-columns: minmax(0, 1fr); }
+  .quotes:not(.swipe) figure + figure { border-left: 0; padding-left: 0; }
+}
+
+/* swipe rows: reviews and photos scroll sideways, with the edge of the next card showing. Never prices or booking options. Added 15 Dec 2026 (Josh). */
+.swipe { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%; padding-bottom: 20px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--mute) transparent; }
+.swipe > * { scroll-snap-align: start; }
+/* the arrows for a mouse or the keyboard (sisu.js adds them). They sit in the gap over the row, so nothing moves when they appear */
+.swipe-nav { display: flex; justify-content: flex-end; gap: 8px; height: 44px; margin: -60px 0 16px; }
+.swipe-nav button { width: 44px; background: none; color: var(--fg); border: 1px solid var(--mute); font: 400 1.25rem/1 var(--body); cursor: pointer; }
+.swipe-nav button:hover { border-color: var(--fg); }
+.swipe-nav button[aria-disabled="true"] { opacity: .35; cursor: default; }
+@media (hover: none), (max-width: 560px) { .swipe-nav { display: none; } }
 /* cards in a swipe row never fade in one by one: the ones off to the side sat 16px low, which let the row move up and down */
 .js .swipe > .reveal, .js .swipe-ph > .reveal { opacity: 1; transform: none; transition: none; }
-.swipe-hint { margin-top: 14px; }
 @media (max-width: 900px) { .swipe { grid-auto-columns: 60%; } }
 @media (max-width: 560px) {
   .swipe { grid-auto-columns: 84%; }
-  .quotes.swipe figure { border-bottom: 0 !important; padding: 24px 20px 0 0 !important; }
-  .quotes.swipe figure + figure { border-left: 1px solid var(--line) !important; padding-left: 20px !important; }
+  .quotes.swipe figure { padding: 24px 20px 0 0; }
+  .quotes.swipe figure + figure { padding-left: 20px; }
   .strip.swipe-ph { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
   .strip.swipe-ph img { display: block !important; scroll-snap-align: start; }
 }
@@ -336,7 +357,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 /* backgrounds: a photo behind a section, darkened by a gradient so the white type stays readable (Josh, 15 Dec: "use them as backgrounds, with gradients, small/big/hero").
    The photo is a real <img class="bg-img"> as the section's first child. Desktop: the photo fills the section, dark on the text side, clear on the right.
    Phones: the photo sits on top and fades into the page before the text starts. The diagonal band rides on the photo (--x); .noband drops it.
-   .panel puts a dark box behind facts or a ledger that sits over the photo. */
+   .panel puts a dark box behind facts or a ledger that sits over the photo. On phones they're under the photo, so there's no box and they line up with the text. */
 .bg { position: relative; isolation: isolate; overflow: hidden; }
 .bg > .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -3; }
 .bg::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .9) 38%, rgb(11 11 12 / .35) 72%, rgb(11 11 12 / .15) 100%); }
@@ -345,13 +366,18 @@ section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--line)
 .bg.noband::after { content: none; }
 .bg > video.bg-img { opacity: 0; transition: opacity 1s ease; }
 .bg > video.bg-img.on { opacity: 1; }
-.panel { background: rgb(11 11 12 / .86); padding: 6px 24px 20px; }
+.panel { background: rgb(11 11 12 / .86); padding: 6px 24px; }
+.panel caption { padding-top: 12px; }
+.panel.facts dt:last-of-type, .panel.facts dd:last-of-type, .passes .facts dt:last-of-type, .passes .facts dd:last-of-type { border-bottom: 0; }
+.close.bg { --x: clamp(93%, 53.5% + 570px, 101.6%); } /* clear of the phone number, which ends at the right of the 1100px column */
 .close.bg::before { background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .88) 45%, rgb(11 11 12 / .45) 100%); }
 @media (max-width: 900px) {
   .bg { padding-top: 58vw !important; }
   .bg > .bg-img { height: 68vw; bottom: auto; object-position: var(--pos-m, var(--pos, 50% 40%)); }
   .bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
   .bg::after { bottom: auto; height: 58vw; clip-path: polygon(calc(var(--x, 84%) + 6%) 0, calc(var(--x, 84%) + 20%) 0, calc(var(--x, 84%) + 4%) 100%, calc(var(--x, 84%) - 10%) 100%); }
+  .close.bg { --x: 86%; }
   .close.bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
-  .panel { padding: 4px 16px 16px; }
+  .panel { background: none; padding: 0; }
+  .panel caption { padding-top: 0; }
 }

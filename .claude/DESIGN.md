@@ -88,7 +88,8 @@ Run new photos through `sisu-site/_tools/bw.py`. It sets levels from the photo's
 
 ## Boxes and swipe rows (15 Dec 2026, Josh: "Make both")
 
-- **Boxes:** the options a parent chooses between sit in filled `--bg-2` boxes with a 2px top rule (orange on the booking block). Since 26 Dec 2026 that's Basketball's session types and prices only. Term 1's prices are in the facts at the top and its passes are choices in the form; Holidays' prices are in the facts at the top. Body copy, FAQs and facts never go in boxes.
+- **Boxes:** the options a parent chooses between sit in filled `--bg-2` boxes with a 2px top rule (orange on the booking block). Since 26 Dec 2026 that's Basketball's session types and prices only. Term 1's passes are choices in its form, each with its price; Holidays' two prices are the line above its form. Body copy, FAQs and facts never go in boxes.
+- **The facts at the top give one "From" price** (Josh, 26 Dec 2026, on Term 1 listing all four there: "I don't think we needed to have all the prices listed in the small table"). The rest sit where a parent chooses. Basketball has two kinds of session, so it has a row for each.
 - **Swipe rows:** reviews (`.quotes.swipe`) scroll sideways at every width on Home and Basketball, with the next one showing at the edge, two arrows for a mouse or the keyboard, and no "swipe" words. Holidays' two reviews sit side by side. The homepage photo strip (`.strip.swipe-ph`) swipes on phones. Prices and booking options never go in a swipe row, because most people don't swipe past the first card.
 
 ## Photos and the stripe (15 Dec 2026, Josh)

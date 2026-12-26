@@ -30,6 +30,8 @@
 .ptable th, .ptable td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; color: var(--fg); }
 .ptable thead th { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
 .ptable td { font-variant-numeric: tabular-nums; }
+.ptable tr > :last-child { padding-right: 0; }
+@media (max-width: 340px) { .ptable tr > :not(:last-child) { padding-right: 6px; } }
 
 .coach .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
 .coach img { aspect-ratio: 4 / 5; }
@@ -244,7 +246,7 @@
       <p class="reveal">Ben puts basketball coaching, player assessment and an Exercise Science background together to work out what each athlete should work on next.</p>
       <ul class="creds reveal">
         <li>VJBL head coach, Hawthorn Magic</li>
-        <li>Head coach, Balwyn Blazers (EDJBA), since 2017</li>
+        <li>Head coach, Balwyn Blazers (EDJBA), since&nbsp;2017</li>
         <li>30 years playing, 10 years coaching</li>
         <li>Bachelor of Exercise Science</li>
         <li>Certified personal trainer</li>
@@ -303,7 +305,7 @@
         <select id="p-slot" name="small_group_slot"><option value="" selected>Select</option><option>Tuesday 7–8pm</option><option>Wednesday 6–7pm</option><option>Thursday 5:30–6:30pm</option><option>Any / flexible</option></select></div>
       <div><label for="p-arr">Ongoing, or school holidays only?</label>
         <select id="p-arr" name="arrangement_type"><option value="" selected>Select</option><option>Ongoing (school term)</option><option>School holidays only</option><option>Both / not sure</option></select></div>
-      <div><label for="p-sessions">How many sessions to start with?</label><input id="p-sessions" type="text" name="sessions_wanted" placeholder="4-session pack, drop-in, weekly private"></div>
+      <div><label for="p-sessions">How many sessions to start with?</label><input id="p-sessions" type="text" name="sessions_wanted" placeholder="4-session pack, weekly"></div>
 
       <h3 class="full">Basketball background</h3>
       <div><label for="p-years">Years playing</label>
@@ -339,7 +341,7 @@
       </fieldset>
 
       <h3 class="full">Goals</h3>
-      <div class="full"><label for="p-goal">Number one basketball goal</label><input id="p-goal" type="text" name="primary_goal" required placeholder="Make rep, start in my team, shoot better, get quicker"></div>
+      <div class="full"><label for="p-goal">Number one basketball goal</label><input id="p-goal" type="text" name="primary_goal" required placeholder="Make rep, shoot better"></div>
       <div class="full"><label for="p-strength">Biggest strength on court right now</label><input id="p-strength" type="text" name="current_strength"></div>
       <fieldset class="full checks"><legend>What they struggle with most (up to 3)</legend>
         <label><input type="checkbox" name="struggles" value="Shooting"> Shooting</label>

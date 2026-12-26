@@ -52,7 +52,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 900; font-style: italic; 
 h1, h2 { text-wrap: balance; overflow-wrap: normal; min-width: 0; } /* never split a word; sisu.js shrinks a heading whose longest word is wider than its column */
 h1 { font-size: clamp(46px, 7vw, 100px); }
 h2 { font-size: clamp(34px, 4.6vw, 64px); }
-h3 { font-size: 1.5rem; }
+h3 { font-size: 1.5rem; text-wrap: balance; }
 p { max-width: 60ch; text-wrap: pretty; }
 strong, .fact { color: var(--fg); font-weight: 500; }
 .label { line-height: 1.35; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); }
@@ -152,7 +152,7 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 2px solid var(--rule); }
 .facts dt, .facts dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-right: 28px; display: flex; align-items: center; }
-.facts dd { color: var(--fg); font-size: var(--fs-body); min-width: 0; overflow-wrap: anywhere; }
+.facts dd { color: var(--fg); font-size: var(--fs-body); min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
 @media (max-width: 480px) { .facts dt { padding-right: 16px; } }
 
 /* plain list with rules (what's included, who it's for) */
@@ -187,6 +187,7 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
   font: 1.0625rem/1.4 var(--body); padding: 14px 16px; -webkit-appearance: none; appearance: none;
 }
 .form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+.form input[type="date"], .form input[type="checkbox"] { color-scheme: dark; } /* so an empty tick box looks empty, and the calendar button shows */
 .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--fg); }
 .form textarea { min-height: 120px; resize: vertical; }
 .form .actions { grid-column: 1 / -1; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
@@ -279,11 +280,16 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
   .post-list time { grid-row: auto; padding-top: 0; }
 }
 
-/* boxes: options a parent chooses between (term passes, holiday weeks, basketball formats). Added 15 Dec 2026 (Josh). */
-.passes { gap: 12px; border-top: 0 !important; }
-.passes > div { background: var(--bg-2); padding: 28px !important; border-left: 0 !important; border-top: 2px solid var(--rule); }
+/* boxes: options a parent chooses between (basketball's session types and prices). Added 15 Dec 2026 (Josh). */
+.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.passes > div { display: flex; flex-direction: column; background: var(--bg-2); padding: 28px; border-top: 2px solid var(--rule); }
 .passes.accent-top > div { border-top-color: var(--accent); }
-@media (max-width: 800px) { .passes > div + div { margin-top: 0 !important; border-top: 2px solid var(--rule) !important; } .passes.accent-top > div + div { border-top-color: var(--accent) !important; } }
+.passes h3 { font-size: 30px; margin-bottom: 18px; }
+.passes > div > p { font-size: var(--fs-body); }
+.passes .price { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 44px; line-height: 1; color: var(--fg); }
+.passes .price small { display: block; margin-top: 12px; font-family: var(--body); font-style: normal; font-weight: 400; font-size: var(--fs-small); line-height: 1.5; color: var(--mute); }
+.passes .facts { margin-top: 22px; border-top: 0; }
+@media (max-width: 800px) { .passes { grid-template-columns: minmax(0, 1fr); } }
 
 /* reviews */
 .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
@@ -334,7 +340,7 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 /* backgrounds: a photo behind a section, darkened by a gradient so the white type stays readable (Josh, 15 Dec: "use them as backgrounds, with gradients, small/big/hero").
    The photo is a real <img class="bg-img"> as the section's first child. Desktop: the photo fills the section, dark on the text side, clear on the right.
    Phones: the photo sits on top and fades into the page before the text starts. The diagonal band rides on the photo (--x); .noband drops it.
-   .panel puts a dark box behind facts or a ledger that sits over the photo. */
+   .panel puts a dark box behind facts or a ledger that sits over the photo. On phones they're under the photo, so there's no box and they line up with the text. */
 .bg { position: relative; isolation: isolate; overflow: hidden; }
 .bg > .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -3; }
 .bg::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .9) 38%, rgb(11 11 12 / .35) 72%, rgb(11 11 12 / .15) 100%); }
@@ -344,7 +350,7 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 .bg > video.bg-img { opacity: 0; transition: opacity 1s ease; }
 .bg > video.bg-img.on { opacity: 1; }
 .panel { background: rgb(11 11 12 / .86); padding: 6px 24px; }
-.panel.facts dt:last-of-type, .panel.facts dd:last-of-type { border-bottom: 0; }
+.panel.facts dt:last-of-type, .panel.facts dd:last-of-type, .passes .facts dt:last-of-type, .passes .facts dd:last-of-type { border-bottom: 0; }
 .close.bg::before { background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .88) 45%, rgb(11 11 12 / .45) 100%); }
 @media (max-width: 900px) {
   .bg { padding-top: 58vw !important; }
@@ -352,5 +358,5 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
   .bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
   .bg::after { bottom: auto; height: 58vw; clip-path: polygon(calc(var(--x, 84%) + 6%) 0, calc(var(--x, 84%) + 20%) 0, calc(var(--x, 84%) + 4%) 100%, calc(var(--x, 84%) - 10%) 100%); }
   .close.bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
-  .panel { padding: 4px 16px; }
+  .panel { background: none; padding: 0; }
 }

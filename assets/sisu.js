@@ -9,6 +9,37 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 
+  // Header button: an outline while the page head and its own button are on screen (sisu.css), filled once they've gone.
+  var own = document.querySelector('.hero .btn, .page-head .btn'), book = document.querySelector('.site-head .btn');
+  if (io && own && book) new IntersectionObserver(function (es) {
+    book.classList.toggle('past', !es[es.length - 1].isIntersecting);
+  }, { rootMargin: '-' + book.closest('.site-head').offsetHeight + 'px 0px 0px 0px' }).observe(own.closest('section'));
+
+  // Swipe rows: two arrows for a mouse or the keyboard. They move the row by the cards that show whole.
+  document.querySelectorAll('.swipe').forEach(function (row) {
+    var nav = document.createElement('div');
+    nav.className = 'swipe-nav';
+    var arrows = [-1, 1].map(function (way) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = way < 0 ? '←' : '→';
+      b.setAttribute('aria-label', way < 0 ? 'Previous reviews' : 'More reviews');
+      b.addEventListener('click', function () {
+        var w = row.firstElementChild.offsetWidth;
+        row.scrollBy({ left: way * w * Math.max(1, Math.floor(row.clientWidth / w)) });
+      });
+      return nav.appendChild(b);
+    });
+    function ends() {
+      arrows[0].setAttribute('aria-disabled', row.scrollLeft < 2);
+      arrows[1].setAttribute('aria-disabled', row.scrollLeft > row.scrollWidth - row.clientWidth - 2);
+    }
+    row.before(nav);
+    row.addEventListener('scroll', ends, { passive: true });
+    window.addEventListener('resize', ends);
+    ends();
+  });
+
   // Coming up: place the "this week" line. Hidden if today is outside the planner's range.
   document.querySelectorAll('.planner[data-start]').forEach(function (p) {
     var start = new Date(p.dataset.start + 'T00:00:00'), days = p.dataset.weeks * 7;

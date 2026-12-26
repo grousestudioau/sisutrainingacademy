@@ -212,15 +212,16 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 .planner { --lw: 140px; --weeks: 13; position: relative; display: grid; grid-template-columns: var(--lw) repeat(var(--weeks), minmax(0, 1fr)); row-gap: 10px; padding-top: 4px; margin-bottom: 36px; }
 .planner::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--lw); right: 0; pointer-events: none;
   background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / var(--weeks))); border-right: 1px solid var(--line); }
-.planner .m { grid-row: 1; font-family: var(--small); font-size: var(--fs-label); color: var(--mute); padding-left: 8px; }
+.planner .m, .planner .tag { position: relative; z-index: 1; justify-self: start; background: var(--bg); font-family: var(--small); font-size: var(--fs-label); white-space: nowrap; } /* the grid and the "this week" line pass behind the words */
+.planner .m { grid-row: 1; color: var(--mute); margin-left: 8px; }
 .planner .name { grid-column: 1; align-self: center; color: var(--fg); font-weight: 500; }
 .planner .bar { height: 34px; background: var(--fg); align-self: center; position: relative; }
 .planner .split-mark { align-self: center; height: 34px; border-left: 2px solid var(--bg); border-right: 2px solid var(--bg); position: relative; z-index: 1; background: transparent; }
-.planner .tag { font-family: var(--small); font-size: var(--fs-label); color: var(--fg); white-space: nowrap; }
+.planner .tag { color: var(--fg); }
 .planner .tag.end { justify-self: end; }
 .planner .now { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--accent); left: calc(var(--lw) + (100% - var(--lw)) * var(--at)); }
-.planner .now b { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font: 400 var(--fs-label)/1 var(--small); white-space: nowrap; padding-bottom: 6px; }
-@media (max-width: 760px) { .planner { --lw: 72px; row-gap: 8px; } .planner .name { font-size: var(--fs-small); } .planner .bar, .planner .split-mark { height: 26px; } .planner .tag { font-size: 14px; } }
+.planner .now b { position: absolute; bottom: 100%; left: 0; transform: translateX(calc(-50% - max(0, var(--at) * 6.67 - 5.67) * 50%)); font: 400 var(--fs-label)/1 var(--small); white-space: nowrap; padding-bottom: 6px; } /* in the last fortnight it slides left, or a phone cuts it */
+@media (max-width: 760px) { .planner { --lw: 72px; row-gap: 8px; margin-top: 52px; } .planner .name { font-size: var(--fs-small); } .planner .bar, .planner .split-mark { height: 26px; } .planner .tag { font-size: 14px; } }
 
 /* photos: black and white, high contrast. Contrast is baked in by _tools/bw.py; the filter only catches untreated files. */
 .photo { filter: grayscale(1); object-fit: cover; width: 100%; }
@@ -352,13 +353,17 @@ body:has(.hero .btn, .page-head .btn) .site-head .btn:not(.past) { background: t
 .bg > video.bg-img { opacity: 0; transition: opacity 1s ease; }
 .bg > video.bg-img.on { opacity: 1; }
 .panel { background: rgb(11 11 12 / .86); padding: 6px 24px; }
+.panel caption { padding-top: 12px; }
 .panel.facts dt:last-of-type, .panel.facts dd:last-of-type, .passes .facts dt:last-of-type, .passes .facts dd:last-of-type { border-bottom: 0; }
+.close.bg { --x: 93%; } /* clear of the phone number */
 .close.bg::before { background: linear-gradient(90deg, var(--bg) 0%, rgb(11 11 12 / .88) 45%, rgb(11 11 12 / .45) 100%); }
 @media (max-width: 900px) {
   .bg { padding-top: 58vw !important; }
   .bg > .bg-img { height: 68vw; bottom: auto; object-position: var(--pos-m, var(--pos, 50% 40%)); }
   .bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
   .bg::after { bottom: auto; height: 58vw; clip-path: polygon(calc(var(--x, 84%) + 6%) 0, calc(var(--x, 84%) + 20%) 0, calc(var(--x, 84%) + 4%) 100%, calc(var(--x, 84%) - 10%) 100%); }
+  .close.bg { --x: 86%; }
   .close.bg::before { background: linear-gradient(180deg, rgb(11 11 12 / 0) 0, rgb(11 11 12 / .25) 38vw, var(--bg) 66vw); }
   .panel { background: none; padding: 0; }
+  .panel caption { padding-top: 0; }
 }
